@@ -14,7 +14,7 @@
 |---|---|
 | `index.html` (invitación mobile-first) | Hecho |
 | `og-image.png` (vista previa WhatsApp 1200×630) | Hecho |
-| Música libre (Web Audio, sin archivo) | Hecho |
+| Música libre (MP3, ver `CREDITOS.md`) | Hecho |
 | Mapa pequeño visible + "Abrir en Maps" | Hecho |
 | Cuenta regresiva | Hecho |
 | RSVP por WhatsApp con mensaje prellenado | Hecho |
