@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compartir Navideño · Neiva</title>
+<meta name="description" content="Cristian Mora te invita al Compartir Navideño. Domingo 20 de diciembre, 9:00 a. m. · Conjunto Residencial Altos de la Colina, Neiva.">
+<meta name="theme-color" content="#08131f">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="Compartir Navideño · Neiva">
+<meta property="og:title" content="Compartir Navideño · Neiva">
+<meta property="og:description" content="Domingo 20 de diciembre · 9:00 a. m. · Altos de la Colina. Una mañana para compartir en familia y entender el verdadero significado de la Navidad.">
+<meta property="og:image" content="og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308131f'/%3E%3Cpath d='M16 5l2.6 8.4L27 16l-8.4 2.6L16 27l-2.6-8.4L5 16l8.4-2.6z' fill='%23d9b26b'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/PlayfairDisplay.ttf" as="font" type="font/ttf" crossorigin>
+
+<style>
+  @font-face{
+    font-family:"Playfair";
+    src:url("assets/fonts/PlayfairDisplay.ttf") format("truetype");
+    font-weight:300 900;
+    font-style:normal;
+    font-display:swap;
+  }
+
+  :root{
+    --ink:#070f18;
+    --night:#0a1826;
+    --night-2:#0e2233;
+    --cream:#f6efe2;
+    --muted:#a6b7c4;
+    --gold:#d9b26b;
+    --gold-2:#f0d49a;
+    --pine:#1d4d3b;
+    --line:rgba(217,178,107,.22);
+    --card:rgba(255,255,255,.035);
+    --serif:"Playfair", Georgia, "Times New Roman", serif;
+    --sans:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    color:var(--cream);
+    background:
+      radial-gradient(1100px 760px at 50% -12%, #16324a 0%, transparent 62%),
+      radial-gradient(820px 560px at 92% 14%, rgba(29,77,59,.34), transparent 66%),
+      radial-gradient(700px 520px at 4% 60%, rgba(217,178,107,.07), transparent 62%),
+      var(--ink);
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+  img,iframe{max-width:100%}
+  a{color:inherit}
+  ::selection{background:rgba(217,178,107,.3)}
+
+  .wrap{width:min(100% - 2.4rem, 720px);margin-inline:auto}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:5rem 1.2rem clamp(8.5rem, 17vh, 11rem);
+    overflow:hidden;
+  }
+  #stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .hero::after{
+    content:"";
+    position:absolute;
+    inset:auto 0 0 0;
+    height:170px;
+    background:linear-gradient(to bottom, transparent, var(--ink));
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;z-index:2;max-width:760px}
+
+  .eyebrow{
+    display:inline-block;
+    font-size:.72rem;
+    letter-spacing:.34em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin:0 0 1.4rem;
+  }
+  .star-mark{width:54px;height:54px;margin:0 auto 1.1rem;display:block;filter:drop-shadow(0 0 18px rgba(217,178,107,.45))}
+
+  h1{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:clamp(2.7rem, 11.5vw, 5.6rem);
+    line-height:1.02;
+    letter-spacing:-.01em;
+    margin:0;
+  }
+  h1 em{
+    font-style:italic;
+    background:linear-gradient(180deg, var(--gold-2), var(--gold));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero-sub{
+    font-family:var(--serif);
+    font-style:italic;
+    color:var(--muted);
+    font-size:clamp(1.05rem, 3.4vw, 1.35rem);
+    margin:.9rem 0 0;
+  }
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:.9rem;
+    margin:1.7rem auto;
+    color:var(--gold);
+  }
+  .divider::before,.divider::after{content:"";height:1px;width:min(90px,22vw);background:linear-gradient(90deg,transparent,var(--line),transparent)}
+  .divider svg{width:16px;height:16px;flex:none}
+
+  .when{
+    font-size:clamp(.95rem, 3.2vw, 1.12rem);
+    letter-spacing:.02em;
+    margin:0;
+  }
+  .when strong{font-weight:600;color:#fff}
+  .where{
+    margin:.35rem 0 0;
+    color:var(--muted);
+    font-size:clamp(.86rem, 2.9vw, 1rem);
+  }
+
+  .hero-cta{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin-top:2.1rem}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+    padding:.95rem 1.55rem;
+    border-radius:999px;
+    font-weight:600;
+    font-size:.95rem;
+    text-decoration:none;
+    border:1px solid transparent;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn-gold{
+    background:linear-gradient(180deg,var(--gold-2),var(--gold));
+    color:#1b1405;
+    box-shadow:0 12px 30px -10px rgba(217,178,107,.6);
+  }
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 18px 38px -12px rgba(217,178,107,.7)}
+  .btn-ghost{
+    background:rgba(255,255,255,.03);
+    border-color:var(--line);
+    color:var(--cream);
+  }
+  .btn-ghost:hover{background:rgba(255,255,255,.07);transform:translateY(-2px)}
+
+  .scroll-cue{
+    position:absolute;left:50%;bottom:1.4rem;transform:translateX(-50%);
+    z-index:2;color:var(--muted);font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;
+    display:flex;flex-direction:column;align-items:center;gap:.5rem;text-decoration:none;
+  }
+  .scroll-cue span{display:block;width:1px;height:34px;background:linear-gradient(to bottom,var(--gold),transparent);animation:drop 2.4s ease-in-out infinite}
+  @keyframes drop{0%,100%{opacity:.25;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+
+  /* ---------- SECTIONS ---------- */
+  section{position:relative;padding:4.2rem 0}
+  .kicker{
+    font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);
+    margin:0 0 .8rem;
+  }
+  h2{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:clamp(1.9rem, 6.5vw, 2.9rem);
+    line-height:1.1;
+    margin:0 0 1rem;
+  }
+  .lead{color:var(--muted);font-size:clamp(1rem,3.3vw,1.1rem);margin:0 0 1.4rem;max-width:56ch}
+
+  .verse{
+    position:relative;
+    margin:2rem 0 0;
+    padding:1.6rem 1.4rem 1.5rem 1.7rem;
+    border-left:2px solid var(--gold);
+    background:linear-gradient(90deg, rgba(217,178,107,.06), transparent 70%);
+    border-radius:0 14px 14px 0;
+  }
+  .verse p{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:clamp(1.02rem,3.4vw,1.2rem);
+    line-height:1.6;
+    margin:0 0 .7rem;
+    color:#efe6d4;
+  }
+  .verse cite{font-style:normal;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+
+  /* details */
+  .cards{display:grid;gap:.85rem;margin-top:1.6rem}
+  @media(min-width:640px){.cards{grid-template-columns:repeat(3,1fr)}}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:1.15rem 1.15rem 1.05rem;
+    backdrop-filter:blur(6px);
+  }
+  .card .ico{
+    width:38px;height:38px;border-radius:11px;
+    display:grid;place-items:center;
+    background:rgba(217,178,107,.1);
+    color:var(--gold);
+    margin-bottom:.75rem;
+  }
+  .card .ico svg{width:19px;height:19px}
+  .card h3{margin:0 0 .2rem;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .card p{margin:0;font-size:1rem;line-height:1.45;color:#fff;font-weight:500}
+  .card p small{display:block;color:var(--muted);font-weight:400;font-size:.82rem;margin-top:.15rem}
+
+  /* map */
+  .map-card{
+    margin-top:1.1rem;
+    border:1px solid var(--line);
+    border-radius:20px;
+    overflow:hidden;
+    background:#0b1a27;
+  }
+  .map-card iframe{
+    display:block;width:100%;height:230px;border:0;
+    filter:grayscale(.35) contrast(.95) brightness(.92);
+  }
+  .map-foot{
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding:.85rem 1rem;
+    border-top:1px solid var(--line);
+    font-size:.86rem;color:var(--muted);
+  }
+  .map-foot a{color:var(--gold);text-decoration:none;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:.35rem}
+  .map-foot a:hover{text-decoration:underline}
+  .map-foot svg{width:14px;height:14px}
+
+  /* countdown */
+  .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:1.8rem;max-width:520px}
+  .cd{
+    text-align:center;
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:.9rem .3rem .8rem;
+    background:var(--card);
+  }
+  .cd b{
+    display:block;
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:clamp(1.6rem,7vw,2.3rem);
+    line-height:1;
+    font-variant-numeric:tabular-nums;
+    color:var(--gold-2);
+  }
+  .cd span{display:block;margin-top:.4rem;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+  /* rsvp */
+  .rsvp{
+    text-align:center;
+    padding:3.4rem 1.5rem;
+    border:1px solid var(--line);
+    border-radius:26px;
+    background:
+      radial-gradient(420px 260px at 50% 0%, rgba(217,178,107,.12), transparent 70%),
+      rgba(255,255,255,.025);
+  }
+  .rsvp h2{margin-bottom:.6rem}
+  .rsvp .lead{margin-inline:auto}
+  .rsvp .btn{margin-top:.6rem}
+  .rsvp .phone{display:block;margin-top:1rem;font-size:.84rem;color:var(--muted)}
+  .rsvp .phone a{color:var(--gold);text-decoration:none}
+
+  footer{
+    padding:3rem 0 calc(6.5rem + env(safe-area-inset-bottom));
+    text-align:center;
+    color:var(--muted);
+    font-size:.82rem;
+    border-top:1px solid rgba(255,255,255,.05);
+  }
+  footer .sig{font-family:var(--serif);font-style:italic;color:var(--cream);font-size:1.05rem;margin:0 0 .3rem}
+
+  /* floating controls */
+  .dock{
+    position:fixed;
+    left:50%;bottom:calc(.9rem + env(safe-area-inset-bottom));
+    transform:translateX(-50%);
+    z-index:50;
+    display:flex;gap:.5rem;
+    padding:.4rem;
+    border-radius:999px;
+    background:rgba(9,20,31,.82);
+    border:1px solid var(--line);
+    backdrop-filter:blur(14px);
+    box-shadow:0 16px 40px -14px rgba(0,0,0,.8);
+  }
+  .dock button{
+    display:inline-flex;align-items:center;gap:.45rem;
+    font:inherit;font-size:.8rem;font-weight:600;
+    color:var(--cream);
+    background:transparent;border:0;
+    padding:.6rem .95rem;border-radius:999px;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .dock button:hover{background:rgba(255,255,255,.07)}
+  .dock button[aria-pressed="true"]{background:rgba(217,178,107,.16);color:var(--gold-2)}
+  .dock svg{width:16px;height:16px;flex:none}
+  .eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
+  .eq i{display:block;width:2px;background:currentColor;border-radius:2px;height:4px}
+  .dock button[aria-pressed="true"] .eq i{animation:eq .9s ease-in-out infinite}
+  .dock button[aria-pressed="true"] .eq i:nth-child(2){animation-delay:.15s}
+  .dock button[aria-pressed="true"] .eq i:nth-child(3){animation-delay:.3s}
+  .dock button[aria-pressed="true"] .eq i:nth-child(4){animation-delay:.45s}
+  @keyframes eq{0%,100%{height:4px}50%{height:12px}}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease, transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .scroll-cue span,.dock button[aria-pressed="true"] .eq i{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <p class="eyebrow">Cristian Mora te invita</p>
+
+    <svg class="star-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <path d="M32 2l6.6 21.4L60 30l-21.4 6.6L32 62l-6.6-25.4L4 30l21.4-6.6z" fill="url(#g)"/>
+      <defs><linearGradient id="g" x1="10" y1="6" x2="54" y2="58"><stop stop-color="#f4dda8"/><stop offset="1" stop-color="#c99a4e"/></linearGradient></defs>
+    </svg>
+
+    <h1>Compartir<br><em>Navideño</em></h1>
+    <p class="hero-sub">Navidad en Neiva</p>
+
+    <div class="divider" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8l2.2 7.1L21.3 11l-7.1 2.2L12 20.3l-2.2-7.1L2.7 11l7.1-2.2z"/></svg>
+    </div>
+
+    <p class="when"><strong>Domingo 20 de diciembre</strong> · 9:00 – 10:30 a. m.</p>
+    <p class="where">Conjunto Residencial Altos de la Colina · Neiva</p>
+
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="https://wa.me/573219615989?text=Hola%20Cristian%2C%20confirmo%20mi%20asistencia%20al%20Compartir%20Navide%C3%B1o%20del%20domingo%2020%20de%20diciembre%20en%20Altos%20de%20la%20Colina." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.2-.3.3-.5v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1 1.9-.7 3.1.3 1.2 1 2.4 2.1 3.4 1.6 1.5 3.4 2.3 4.7 2.4 1 .1 1.9-.4 2.4-1.2.2-.3.3-.7.3-1v-.4c-.1-.1-.2-.2-.4-.3Z"/></svg>
+        Confirmar asistencia
+      </a>
+      <a class="btn btn-ghost" href="#lugar">Ver ubicación</a>
+    </div>
+  </div>
+
+  <a class="scroll-cue" href="#mensaje" aria-label="Desliza para ver la invitación">Desliza<span></span></a>
+</header>
+
+<main>
+  <section id="mensaje">
+    <div class="wrap reveal">
+      <p class="kicker">La invitación</p>
+      <h2>Una mañana para estar juntos</h2>
+      <p class="lead">
+        Te invitamos a nuestro <strong>Compartir Navideño</strong>: una mañana para compartir en familia,
+        entender el verdadero significado de la Navidad y celebrar juntos esta fecha tan especial.
+      </p>
+
+      <blockquote class="verse">
+        <p>«Porque un niño nos es nacido, hijo nos es dado, y el principado sobre su hombro; y se llamará su nombre Admirable, Consejero, Dios Fuerte, Padre Eterno, Príncipe de Paz.»</p>
+        <cite>Isaías 9:6</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section id="lugar">
+    <div class="wrap reveal">
+      <p class="kicker">Los detalles</p>
+      <h2>Cuándo y dónde</h2>
+
+      <div class="cards">
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></div>
+          <h3>Fecha</h3>
+          <p>Domingo 20 de diciembre<small>2026</small></p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>Hora</h3>
+          <p>9:00 – 10:30 a. m.<small>Hora de Colombia</small></p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <h3>Lugar</h3>
+          <p>Altos de la Colina<small>Conjunto Residencial · Neiva</small></p>
+        </div>
+      </div>
+
+      <div class="map-card">
+        <iframe
+          title="Mapa: Conjunto Residencial Altos de la Colina, Neiva"
+          src="https://www.google.com/maps?q=Conjunto%20Residencial%20Altos%20de%20la%20Colina%2C%20Neiva&z=16&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen></iframe>
+        <div class="map-foot">
+          <span>Altos de la Colina, Neiva</span>
+          <a href="https://maps.app.goo.gl/Pie4jhJ9uc52K3Z19" target="_blank" rel="noopener">
+            Abrir en Maps
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <p style="margin:1.1rem 0 0;font-size:.88rem;color:var(--muted)">
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Compartir%20Navide%C3%B1o%20%C2%B7%20Neiva&dates=20261220T140000Z/20261220T153000Z&details=Una%20ma%C3%B1ana%20para%20compartir%20en%20familia%20y%20entender%20el%20verdadero%20significado%20de%20la%20Navidad.&location=Conjunto%20Residencial%20Altos%20de%20la%20Colina%2C%20Neiva" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none;font-weight:600">
+          + Añadir a mi calendario
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section id="cuenta">
+    <div class="wrap reveal">
+      <p class="kicker">Falta poco</p>
+      <h2>Nos vemos pronto</h2>
+      <div class="countdown" id="countdown" aria-live="polite">
+        <div class="cd"><b id="cd-d">–</b><span>Días</span></div>
+        <div class="cd"><b id="cd-h">–</b><span>Horas</span></div>
+        <div class="cd"><b id="cd-m">–</b><span>Min</span></div>
+        <div class="cd"><b id="cd-s">–</b><span>Seg</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rsvp">
+    <div class="wrap reveal">
+      <div class="rsvp">
+        <p class="kicker">Confirma tu asistencia</p>
+        <h2>¿Nos acompañas?</h2>
+        <p class="lead">Escríbele a Cristian por WhatsApp para reservar tu lugar. Será un gusto compartir contigo.</p>
+        <a class="btn btn-gold" href="https://wa.me/573219615989?text=Hola%20Cristian%2C%20confirmo%20mi%20asistencia%20al%20Compartir%20Navide%C3%B1o%20del%20domingo%2020%20de%20diciembre%20en%20Altos%20de%20la%20Colina." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.2-.3.3-.5v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1 1.9-.7 3.1.3 1.2 1 2.4 2.1 3.4 1.6 1.5 3.4 2.3 4.7 2.4 1 .1 1.9-.4 2.4-1.2.2-.3.3-.7.3-1v-.4c-.1-.1-.2-.2-.4-.3Z"/></svg>
+          Escribir a Cristian
+        </a>
+        <span class="phone">o al <a href="tel:+573219615989">+57 321 961 5989</a></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="sig">Con cariño, Cristian Mora</p>
+    <p>Compartir Navideño · Neiva · 20 de diciembre de 2026</p>
+  </div>
+</footer>
+
+<div class="dock" role="group" aria-label="Controles de la invitación">
+  <button id="musicBtn" type="button" aria-pressed="false" aria-label="Música: reproducir">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span id="musicLabel">Música</span>
+  </button>
+  <button id="shareBtn" type="button" aria-label="Compartir la invitación">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg>
+    Compartir
+  </button>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  /* ---------- Estrellas del hero ---------- */
+  const canvas = document.getElementById("stars");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (canvas && canvas.getContext) {
+    const ctx = canvas.getContext("2d");
+    let w, h, stars = [], raf = null;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    function size() {
+      const hero = canvas.parentElement;
+      w = hero.clientWidth; h = hero.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      stars = Array.from({ length: Math.min(70, Math.round(w * h / 14000)) }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h * 0.92,
+        r: Math.random() * 1.5 + 0.35,
+        a: Math.random() * 0.6 + 0.15,
+        p: Math.random() * Math.PI * 2,
+        s: Math.random() * 0.015 + 0.004
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (const st of stars) {
+        st.p += st.s;
+        const a = st.a * (0.55 + 0.45 * Math.sin(st.p));
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(240,212,154," + a.toFixed(3) + ")";
+        ctx.fill();
+      }
+      raf = requestAnimationFrame(draw);
+    }
+
+    size();
+    if (reduce) { draw(); cancelAnimationFrame(raf); }
+    else draw();
+    addEventListener("resize", () => { size(); if (reduce) draw(); });
+  }
+
+  /* ---------- Cuenta regresiva ---------- */
+  const target = new Date("2026-12-20T09:00:00-05:00").getTime();
+  const el = { d: document.getElementById("cd-d"), h: document.getElementById("cd-h"), m: document.getElementById("cd-m"), s: document.getElementById("cd-s") };
+  const pad = n => String(Math.max(0, n)).padStart(2, "0");
+
+  function tickCountdown() {
+    const diff = target - Date.now();
+    if (diff <= 0) {
+      document.getElementById("countdown").innerHTML = '<p style="grid-column:1/-1;text-align:center;font-family:var(--serif);font-size:1.4rem;margin:0">¡Hoy es el día! 🎄</p>';
+      return;
+    }
+    const s = Math.floor(diff / 1000);
+    el.d.textContent = pad(Math.floor(s / 86400));
+    el.h.textContent = pad(Math.floor(s % 86400 / 3600));
+    el.m.textContent = pad(Math.floor(s % 3600 / 60));
+    el.s.textContent = pad(s % 60);
+    setTimeout(tickCountdown, 1000);
+  }
+  tickCountdown();
+
+  /* ---------- Aparición al hacer scroll ---------- */
+  const reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduce) {
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }, { threshold: 0.12 });
+    reveals.forEach(n => io.observe(n));
+  } else {
+    reveals.forEach(n => n.classList.add("in"));
+  }
+
+  /* ---------- Compartir ---------- */
+  const shareText = "Compartir Navideño · Domingo 20 de diciembre, 9:00 a. m. · Altos de la Colina, Neiva. Te esperamos 🎄";
+  document.getElementById("shareBtn").addEventListener("click", async () => {
+    const url = location.href;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: "Compartir Navideño · Neiva", text: shareText, url });
+        return;
+      }
+    } catch (e) { /* usuario canceló */ }
+    location.href = "https://wa.me/?text=" + encodeURIComponent(shareText + " " + url);
+  });
+
+  /* ---------- Música (piano de caja, dominio público) ---------- */
+  const btn = document.getElementById("musicBtn");
+  const label = document.getElementById("musicLabel");
+  let ac = null, master = null, wet = null, timer = null, nextTime = 0, step = 0, playing = false;
+
+  const BPM = 62, BEAT = 60 / BPM, STEP = BEAT / 2;
+  const prog = [
+    { bass: 130.81, notes: [261.63, 329.63, 392.00, 493.88, 523.25, 392.00, 329.63, 261.63] },
+    { bass: 110.00, notes: [220.00, 261.63, 329.63, 392.00, 440.00, 329.63, 261.63, 220.00] },
+    { bass:  87.31, notes: [174.61, 220.00, 261.63, 329.63, 349.23, 261.63, 220.00, 174.61] },
+    { bass:  98.00, notes: [196.00, 246.94, 293.66, 392.00, 392.00, 293.66, 246.94, 196.00] }
+  ];
+
+  function initAudio() {
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    master = ac.createGain(); master.gain.value = 0.55;
+    const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3400;
+    master.connect(lp); lp.connect(ac.destination);
+
+    wet = ac.createGain(); wet.gain.value = 0.26;
+    const delay = ac.createDelay(1.2); delay.delayTime.value = 0.44;
+    const fb = ac.createGain(); fb.gain.value = 0.34;
+    delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(lp);
+    wet.delay = delay;
+  }
+
+  function bell(t, freq, gain) {
+    const o = ac.createOscillator(), o2 = ac.createOscillator();
+    o.type = "sine"; o.frequency.value = freq;
+    o2.type = "triangle"; o2.frequency.value = freq * 2.004;
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(gain, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.9);
+    const g2 = ac.createGain();
+    g2.gain.setValueAtTime(0.0001, t);
+    g2.gain.linearRampToValueAtTime(gain * 0.22, t + 0.008);
+    g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.8);
+    o.connect(g); o2.connect(g2);
+    g.connect(master); g2.connect(master);
+    g.connect(wet.delay);
+    o.start(t); o.stop(t + 2); o2.start(t); o2.stop(t + 0.9);
+  }
+
+  function warmPad(t, bass) {
+    [bass, bass * 1.5, bass * 2].forEach((f, i) => {
+      const o = ac.createOscillator(); o.type = "sine"; o.frequency.value = f;
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.028 / (i + 1), t + 1.4);
+      g.gain.linearRampToValueAtTime(0.0001, t + 3.4);
+      o.connect(g); g.connect(master);
+      o.start(t); o.stop(t + 3.6);
+    });
+  }
+
+  function scheduleBar(t, i) {
+    const bar = prog[i % 4];
+    warmPad(t, bar.bass);
+    bar.notes.forEach((f, n) => bell(t + n * STEP, f, n === 0 ? 0.1 : 0.075));
+  }
+
+  function pump() {
+    while (nextTime < ac.currentTime + 0.7) {
+      scheduleBar(nextTime, step);
+      nextTime += STEP * 8;
+      step++;
+    }
+  }
+
+  async function start() {
+    if (!ac) initAudio();
+    await ac.resume();
+    nextTime = ac.currentTime + 0.12;
+    playing = true;
+    pump();
+    timer = setInterval(pump, 240);
+  }
+
+  function stop() {
+    playing = false;
+    clearInterval(timer); timer = null;
+    if (ac) { try { ac.suspend(); } catch (e) {} }
+  }
+
+  btn.addEventListener("click", async () => {
+    if (!playing) {
+      await start();
+      btn.setAttribute("aria-pressed", "true");
+      btn.setAttribute("aria-label", "Música: pausar");
+      label.textContent = "Pausar";
+    } else {
+      stop();
+      btn.setAttribute("aria-pressed", "false");
+      btn.setAttribute("aria-label", "Música: reproducir");
+      label.textContent = "Música";
+    }
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (!ac) return;
+    if (document.hidden && playing) ac.suspend();
+    else if (!document.hidden && playing) ac.resume();
+  });
+})();
+</script>
+</body>
+</html>
