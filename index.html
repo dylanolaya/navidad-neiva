@@ -1,325 +1,395 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="intro-pending">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Compartir Navideño · Neiva</title>
 <meta name="description" content="Cristian Mora te invita al Compartir Navideño. Domingo 20 de diciembre, 9:00 a. m. · Conjunto Residencial Altos de la Colina, Neiva.">
-<meta name="theme-color" content="#08131f">
+<meta name="theme-color" content="#0B1026">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <meta property="og:site_name" content="Compartir Navideño · Neiva">
 <meta property="og:title" content="Compartir Navideño · Neiva">
 <meta property="og:description" content="Domingo 20 de diciembre · 9:00 a. m. · Altos de la Colina. Una mañana para compartir en familia y entender el verdadero significado de la Navidad.">
-<meta property="og:image" content="og-image.png">
+<meta property="og:url" content="https://dylanolaya.github.io/navidad-neiva/">
+<meta property="og:image" content="https://dylanolaya.github.io/navidad-neiva/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Compartir Navideño · Neiva — Domingo 20 de diciembre, 9:00 a. m.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dylanolaya.github.io/navidad-neiva/og-image.png">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308131f'/%3E%3Cpath d='M16 5l2.6 8.4L27 16l-8.4 2.6L16 27l-2.6-8.4L5 16l8.4-2.6z' fill='%23d9b26b'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B1026'/%3E%3Cpath d='M16 5l2.6 8.4L27 16l-8.4 2.6L16 27l-2.6-8.4L5 16l8.4-2.6z' fill='%23F2C879'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/PlayfairDisplay.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
+
+<script>
+  try { if (sessionStorage.getItem("cn_intro") === "1") document.documentElement.className = "intro-seen"; } catch (e) {}
+</script>
 
 <style>
   @font-face{
     font-family:"Playfair";
     src:url("assets/fonts/PlayfairDisplay.ttf") format("truetype");
-    font-weight:300 900;
-    font-style:normal;
-    font-display:swap;
+    font-weight:300 900; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:"Inter";
+    src:url("assets/fonts/Inter.woff2") format("woff2");
+    font-weight:300 800; font-style:normal; font-display:swap;
   }
 
   :root{
-    --ink:#070f18;
-    --night:#0a1826;
-    --night-2:#0e2233;
-    --cream:#f6efe2;
-    --muted:#a6b7c4;
-    --gold:#d9b26b;
-    --gold-2:#f0d49a;
-    --pine:#1d4d3b;
-    --line:rgba(217,178,107,.22);
-    --card:rgba(255,255,255,.035);
-    --serif:"Playfair", Georgia, "Times New Roman", serif;
-    --sans:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --ink:#070B18;
+    --night:#0B1026;
+    --indigo:#141A3A;
+    --teal:#1FB8A6;
+    --violet:#7C5CFF;
+    --rose:#FF6B8A;
+    --gold:#F2C879;
+    --gold-2:#FFE3AE;
+    --cream:#FFF7EC;
+    --muted:#B9C2DA;
+    --glass:rgba(255,255,255,.07);
+    --stroke:rgba(255,255,255,.18);
+    --serif:"Playfair", Georgia, serif;
+    --sans:"Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+    --shadow:0 30px 70px -28px rgba(0,0,0,.75);
+    --r:28px;
   }
 
   *,*::before,*::after{box-sizing:border-box}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  html.intro-pending body{overflow:hidden}
   body{
     margin:0;
     font-family:var(--sans);
     color:var(--cream);
     background:
-      radial-gradient(1100px 760px at 50% -12%, #16324a 0%, transparent 62%),
-      radial-gradient(820px 560px at 92% 14%, rgba(29,77,59,.34), transparent 66%),
-      radial-gradient(700px 520px at 4% 60%, rgba(217,178,107,.07), transparent 62%),
+      radial-gradient(1200px 900px at 50% -18%, #1B2450 0%, transparent 62%),
+      radial-gradient(900px 700px at 88% 8%, rgba(124,92,255,.30), transparent 66%),
+      radial-gradient(820px 640px at 6% 26%, rgba(31,184,166,.22), transparent 66%),
+      radial-gradient(760px 560px at 86% 84%, rgba(255,107,138,.16), transparent 66%),
       var(--ink);
     line-height:1.65;
     overflow-x:hidden;
+    min-height:100svh;
   }
   img,iframe{max-width:100%}
   a{color:inherit}
-  ::selection{background:rgba(217,178,107,.3)}
+  ::selection{background:rgba(242,200,121,.35);color:#1a1205}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
 
-  .wrap{width:min(100% - 2.4rem, 720px);margin-inline:auto}
+  .wrap{width:min(100% - 2.2rem, 780px);margin-inline:auto}
 
-  /* ---------- HERO ---------- */
-  .hero{
+  /* ---------- Fondo vivo ---------- */
+  .aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;overflow:hidden}
+  .aurora i{
+    position:absolute;display:block;border-radius:50%;filter:blur(10px);opacity:.55;
+    animation:drift 22s ease-in-out infinite alternate;
+  }
+  .aurora i:nth-child(1){width:60vw;height:60vw;left:-14vw;top:-18vw;background:radial-gradient(circle,rgba(31,184,166,.55),transparent 65%)}
+  .aurora i:nth-child(2){width:70vw;height:70vw;right:-24vw;top:4vh;background:radial-gradient(circle,rgba(124,92,255,.55),transparent 65%);animation-delay:-7s}
+  .aurora i:nth-child(3){width:55vw;height:55vw;left:22vw;bottom:-24vw;background:radial-gradient(circle,rgba(255,107,138,.42),transparent 65%);animation-delay:-13s}
+  @keyframes drift{
+    0%{transform:translate3d(0,0,0) scale(1)}
+    100%{transform:translate3d(4vw,3vh,0) scale(1.12)}
+  }
+
+  #snow{position:fixed;inset:0;z-index:1;pointer-events:none}
+
+  .santa-wrap{
+    position:fixed;z-index:0;right:-6vw;bottom:-16vh;width:min(40vw,460px);
+    opacity:.3;pointer-events:none;
+    filter:blur(1.2px) drop-shadow(0 0 60px rgba(255,107,138,.16));
+    -webkit-mask-image:linear-gradient(to bottom,#000 48%,transparent 96%);
+    mask-image:linear-gradient(to bottom,#000 48%,transparent 96%);
+    animation:santa-float 7s ease-in-out infinite;
+  }
+  .santa-wrap svg{display:block;width:100%;height:auto}
+  .santa-arm{transform-origin:122px 372px;animation:santa-wave 2.6s ease-in-out infinite}
+  @keyframes santa-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  @keyframes santa-wave{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(16deg)}}
+
+  /* ---------- Vidrio líquido ---------- */
+  .glass{
     position:relative;
-    min-height:100svh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    padding:5rem 1.2rem clamp(8.5rem, 17vh, 11rem);
+    background:linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.045) 58%, rgba(255,255,255,.08));
+    border:1px solid var(--stroke);
+    border-radius:var(--r);
+    backdrop-filter:blur(26px) saturate(170%);
+    -webkit-backdrop-filter:blur(26px) saturate(170%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.30), var(--shadow);
+  }
+  .glass::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(120deg, rgba(255,255,255,.18), transparent 32%, transparent 70%, rgba(255,255,255,.06));
+    opacity:.7;mix-blend-mode:screen;
+  }
+
+  /* ---------- Página ---------- */
+  .page{
+    position:relative;z-index:2;
+    opacity:0;transform:scale(.985);filter:blur(8px);
+    transition:opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1), filter .9s ease;
+  }
+  body.opened .page, html.intro-seen .page{opacity:1;transform:none;filter:none}
+
+  /* ---------- Intro: abrir regalo ---------- */
+  .intro{
+    position:fixed;inset:0;z-index:100;
+    display:grid;place-items:center;
+    padding:2rem 1.2rem;
+    background:
+      radial-gradient(700px 520px at 50% 34%, rgba(124,92,255,.30), transparent 65%),
+      radial-gradient(600px 460px at 20% 80%, rgba(31,184,166,.18), transparent 65%),
+      radial-gradient(600px 460px at 84% 78%, rgba(255,107,138,.16), transparent 65%),
+      #070B18;
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    transition:opacity .7s ease, visibility .7s;
+  }
+  .intro.done{opacity:0;visibility:hidden;pointer-events:none}
+  html.intro-seen #intro{display:none}
+  .intro-inner{position:relative;z-index:2;text-align:center;max-width:440px}
+  .intro-kicker{
+    margin:0 0 1.6rem;font-family:var(--serif);font-style:italic;
+    font-size:clamp(1.5rem,6vw,2.1rem);color:var(--gold-2);
+  }
+  .intro-sub{margin:1.9rem 0 0;color:var(--muted);font-size:.9rem}
+  .intro-skip{
+    margin-top:1.4rem;background:none;border:0;color:var(--muted);
+    font:inherit;font-size:.8rem;text-decoration:underline;text-underline-offset:4px;
+    cursor:pointer;padding:.6rem;
+  }
+  .intro-skip:hover{color:var(--cream)}
+
+  .gift{
+    position:relative;display:inline-block;width:220px;height:230px;
+    background:none;border:0;cursor:pointer;padding:0;
+    -webkit-tap-highlight-color:transparent;
+    perspective:800px;
+  }
+  .gift-glow{
+    position:absolute;left:50%;bottom:6px;width:240px;height:70px;transform:translateX(-50%);
+    background:radial-gradient(ellipse at center, rgba(242,200,121,.45), transparent 70%);
+    filter:blur(6px);animation:pulse 2.6s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:.55;transform:translateX(-50%) scale(.9)}50%{opacity:1;transform:translateX(-50%) scale(1.05)}}
+
+  .gift-box{position:absolute;left:50%;bottom:16px;width:160px;height:132px;transform:translateX(-50%)}
+  .gift-body{
+    position:absolute;inset:auto 0 0 0;height:108px;border-radius:14px;
+    background:linear-gradient(155deg,#F04E71,#A8173C 62%,#7C0F2C);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.25), 0 18px 34px -14px rgba(0,0,0,.7);
     overflow:hidden;
   }
-  #stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  .hero::after{
-    content:"";
-    position:absolute;
-    inset:auto 0 0 0;
-    height:170px;
-    background:linear-gradient(to bottom, transparent, var(--ink));
-    pointer-events:none;
+  .gift-lid{
+    position:absolute;left:-8px;right:-8px;top:0;height:38px;border-radius:12px;
+    background:linear-gradient(160deg,#FF7D9A,#C21F45);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.4), 0 10px 20px -10px rgba(0,0,0,.6);
+    transform-origin:50% 100%;
+    transition:transform .9s cubic-bezier(.22,1.2,.36,1), opacity .8s ease;
+  }
+  .ribbon-v{
+    position:absolute;left:50%;top:0;bottom:0;width:24px;transform:translateX(-50%);
+    background:linear-gradient(90deg,#D9A94E,#FFE3AE 45%,#F2C879);
+    box-shadow:0 0 18px rgba(242,200,121,.35);
+  }
+  .ribbon-h{
+    position:absolute;left:0;right:0;top:44px;height:18px;
+    background:linear-gradient(180deg,#FFE3AE,#E0B45E);
+  }
+  .bow{position:absolute;left:50%;top:-26px;width:96px;height:38px;transform:translateX(-50%)}
+  .bow::before,.bow::after{
+    content:"";position:absolute;top:2px;width:46px;height:26px;
+    background:linear-gradient(150deg,#FFE3AE,#D9A94E);
+    border-radius:70% 30% 55% 45% / 85% 85% 25% 25%;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.5);
+  }
+  .bow::before{left:1px;transform:rotate(-20deg)}
+  .bow::after{right:1px;transform:rotate(20deg) scaleX(-1)}
+  .bow-knot{
+    position:absolute;left:50%;top:8px;width:20px;height:20px;transform:translateX(-50%);
+    border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3D6,#D9A94E);
+    z-index:2;
+  }
+  .gift-tag{
+    position:absolute;right:-26px;top:34px;transform:rotate(8deg);
+    padding:.35rem .7rem;border-radius:8px;
+    background:linear-gradient(180deg,#FFF7EC,#F2D9A8);color:#6B3B12;
+    font-size:.72rem;font-weight:700;letter-spacing:.04em;
+    box-shadow:0 8px 18px -8px rgba(0,0,0,.6);
+    white-space:nowrap;
+  }
+  .gift-tag::before{
+    content:"";position:absolute;left:-14px;top:8px;width:16px;height:1px;
+    background:rgba(255,247,236,.7);
+  }
+  .gift.opening .gift-lid{transform:translateY(-170px) rotate(-16deg);opacity:0}
+  .gift.opening .gift-body{animation:box-pop .9s ease}
+  @keyframes box-pop{0%{transform:scale(1)}35%{transform:scale(1.06)}100%{transform:scale(1)}}
+  .gift.opening .gift-glow{animation:flash .9s ease forwards}
+  @keyframes flash{0%{opacity:.6}30%{opacity:1;transform:translateX(-50%) scale(1.4)}100%{opacity:0;transform:translateX(-50%) scale(2)}}
+  #confetti{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;min-height:100svh;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    padding:5rem 1.2rem clamp(8.5rem,17vh,11rem);
   }
   .hero-inner{position:relative;z-index:2;max-width:760px}
-
-  .eyebrow{
-    display:inline-block;
-    font-size:.72rem;
-    letter-spacing:.34em;
-    text-transform:uppercase;
-    color:var(--gold);
-    margin:0 0 1.4rem;
+  .for-line{
+    display:inline-flex;align-items:center;gap:.45rem;
+    margin:0 0 1.1rem;padding:.4rem .9rem;border-radius:999px;
+    background:rgba(255,255,255,.06);border:1px solid var(--stroke);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    font-size:.76rem;letter-spacing:.06em;color:var(--muted);
   }
-  .star-mark{width:54px;height:54px;margin:0 auto 1.1rem;display:block;filter:drop-shadow(0 0 18px rgba(217,178,107,.45))}
-
+  .for-line b{color:var(--gold-2);font-weight:600}
+  .eyebrow{
+    display:block;font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--gold);margin:0 0 1.2rem;
+  }
+  .star-mark{width:54px;height:54px;margin:0 auto 1rem;display:block;filter:drop-shadow(0 0 20px rgba(242,200,121,.5))}
   h1{
-    font-family:var(--serif);
-    font-weight:500;
-    font-size:clamp(2.7rem, 11.5vw, 5.6rem);
-    line-height:1.02;
-    letter-spacing:-.01em;
-    margin:0;
+    font-family:var(--serif);font-weight:500;
+    font-size:clamp(2.9rem,12vw,6rem);line-height:1.0;letter-spacing:-.012em;margin:0;
+    text-shadow:0 20px 60px rgba(0,0,0,.45);
   }
   h1 em{
     font-style:italic;
-    background:linear-gradient(180deg, var(--gold-2), var(--gold));
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
+    background:linear-gradient(180deg,var(--gold-2),var(--gold) 60%,#D9A94E);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
   }
   .hero-sub{
-    font-family:var(--serif);
-    font-style:italic;
-    color:var(--muted);
-    font-size:clamp(1.05rem, 3.4vw, 1.35rem);
-    margin:.9rem 0 0;
+    font-family:var(--serif);font-style:italic;color:var(--muted);
+    font-size:clamp(1.05rem,3.4vw,1.35rem);margin:.9rem 0 0;
   }
-  .divider{
-    display:flex;align-items:center;justify-content:center;gap:.9rem;
-    margin:1.7rem auto;
-    color:var(--gold);
-  }
-  .divider::before,.divider::after{content:"";height:1px;width:min(90px,22vw);background:linear-gradient(90deg,transparent,var(--line),transparent)}
-  .divider svg{width:16px;height:16px;flex:none}
-
-  .when{
-    font-size:clamp(.95rem, 3.2vw, 1.12rem);
-    letter-spacing:.02em;
-    margin:0;
-  }
+  .divider{display:flex;align-items:center;justify-content:center;gap:.9rem;margin:1.6rem auto;color:var(--gold)}
+  .divider::before,.divider::after{content:"";height:1px;width:min(90px,22vw);background:linear-gradient(90deg,transparent,rgba(242,200,121,.5),transparent)}
+  .divider svg{width:15px;height:15px;flex:none}
+  .when{font-size:clamp(.95rem,3.2vw,1.12rem);letter-spacing:.02em;margin:0}
   .when strong{font-weight:600;color:#fff}
-  .where{
-    margin:.35rem 0 0;
-    color:var(--muted);
-    font-size:clamp(.86rem, 2.9vw, 1rem);
-  }
-
-  .hero-cta{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin-top:2.1rem}
+  .where{margin:.35rem 0 0;color:var(--muted);font-size:clamp(.86rem,2.9vw,1rem)}
 
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
-    padding:.95rem 1.55rem;
-    border-radius:999px;
-    font-weight:600;
-    font-size:.95rem;
-    text-decoration:none;
-    border:1px solid transparent;
+    min-height:48px;padding:.9rem 1.55rem;border-radius:999px;
+    font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid transparent;
     transition:transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
-    -webkit-tap-highlight-color:transparent;
+    -webkit-tap-highlight-color:transparent;cursor:pointer;
   }
   .btn svg{width:18px;height:18px;flex:none}
   .btn-gold{
     background:linear-gradient(180deg,var(--gold-2),var(--gold));
-    color:#1b1405;
-    box-shadow:0 12px 30px -10px rgba(217,178,107,.6);
+    color:#241705;box-shadow:0 16px 34px -12px rgba(242,200,121,.7);
   }
-  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 18px 38px -12px rgba(217,178,107,.7)}
-  .btn-ghost{
-    background:rgba(255,255,255,.03);
-    border-color:var(--line);
-    color:var(--cream);
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 22px 42px -14px rgba(242,200,121,.8)}
+  .btn-glass{
+    background:rgba(255,255,255,.06);border-color:var(--stroke);color:var(--cream);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   }
-  .btn-ghost:hover{background:rgba(255,255,255,.07);transform:translateY(-2px)}
+  .btn-glass:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin-top:2rem}
 
   .scroll-cue{
-    position:absolute;left:50%;bottom:1.4rem;transform:translateX(-50%);
-    z-index:2;color:var(--muted);font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;
+    position:absolute;left:50%;bottom:calc(5.6rem + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2;
+    color:var(--muted);font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;
     display:flex;flex-direction:column;align-items:center;gap:.5rem;text-decoration:none;
   }
   .scroll-cue span{display:block;width:1px;height:34px;background:linear-gradient(to bottom,var(--gold),transparent);animation:drop 2.4s ease-in-out infinite}
   @keyframes drop{0%,100%{opacity:.25;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
 
-  /* ---------- SECTIONS ---------- */
-  section{position:relative;padding:4.2rem 0}
-  .kicker{
-    font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);
-    margin:0 0 .8rem;
-  }
-  h2{
-    font-family:var(--serif);
-    font-weight:500;
-    font-size:clamp(1.9rem, 6.5vw, 2.9rem);
-    line-height:1.1;
-    margin:0 0 1rem;
-  }
+  /* ---------- Secciones ---------- */
+  section{position:relative;padding:clamp(3.4rem,9vw,5.6rem) 0}
+  .kicker{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:0 0 .7rem}
+  h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,6.5vw,2.9rem);line-height:1.08;margin:0 0 1rem}
   .lead{color:var(--muted);font-size:clamp(1rem,3.3vw,1.1rem);margin:0 0 1.4rem;max-width:56ch}
+  .lead strong{color:var(--cream)}
 
   .verse{
-    position:relative;
-    margin:2rem 0 0;
-    padding:1.6rem 1.4rem 1.5rem 1.7rem;
+    position:relative;margin:2rem 0 0;padding:1.6rem 1.4rem 1.5rem 1.7rem;
     border-left:2px solid var(--gold);
-    background:linear-gradient(90deg, rgba(217,178,107,.06), transparent 70%);
-    border-radius:0 14px 14px 0;
+    background:linear-gradient(90deg,rgba(242,200,121,.08),transparent 72%);
+    border-radius:0 16px 16px 0;
   }
-  .verse p{
-    font-family:var(--serif);
-    font-style:italic;
-    font-size:clamp(1.02rem,3.4vw,1.2rem);
-    line-height:1.6;
-    margin:0 0 .7rem;
-    color:#efe6d4;
-  }
-  .verse cite{font-style:normal;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  .verse p{font-family:var(--serif);font-style:italic;font-size:clamp(1.02rem,3.4vw,1.2rem);line-height:1.6;margin:0 0 .7rem;color:#F3E9D6}
+  .verse cite{font-style:normal;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 
-  /* details */
-  .cards{display:grid;gap:.85rem;margin-top:1.6rem}
-  @media(min-width:640px){.cards{grid-template-columns:repeat(3,1fr)}}
-  .card{
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:18px;
-    padding:1.15rem 1.15rem 1.05rem;
-    backdrop-filter:blur(6px);
+  /* pase personalizado */
+  .pass{margin-top:1.8rem;padding:1.4rem 1.3rem}
+  .pass-kicker{margin:0 0 .9rem;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+  .pass-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem .7rem;padding:.55rem 0;border-top:1px solid rgba(255,255,255,.09)}
+  .pass-row:first-of-type{border-top:0}
+  .pass-row span{color:var(--muted);font-size:.82rem}
+  .pass-row strong{font-family:var(--serif);font-size:1.18rem;font-weight:500;color:var(--cream)}
+  .pass input{
+    flex:1;min-width:150px;background:transparent;border:0;border-bottom:1px dashed rgba(242,200,121,.55);
+    color:var(--gold-2);font:inherit;font-family:var(--serif);font-size:1.18rem;
+    padding:.1rem .15rem;outline:none;
   }
+  .pass input::placeholder{color:rgba(185,194,218,.55);font-family:var(--sans);font-size:.9rem}
+  .pass input:focus{border-bottom-color:var(--gold)}
+
+  /* detalles */
+  .cards{display:grid;gap:.85rem;margin-top:1.6rem}
+  @media(min-width:700px){.cards{grid-template-columns:repeat(3,1fr)}}
+  .card{padding:1.15rem 1.15rem 1.05rem;border-radius:22px}
   .card .ico{
-    width:38px;height:38px;border-radius:11px;
-    display:grid;place-items:center;
-    background:rgba(217,178,107,.1);
-    color:var(--gold);
-    margin-bottom:.75rem;
+    width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+    background:rgba(242,200,121,.12);color:var(--gold);margin-bottom:.75rem;
   }
   .card .ico svg{width:19px;height:19px}
-  .card h3{margin:0 0 .2rem;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .card h3{margin:0 0 .2rem;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:600}
   .card p{margin:0;font-size:1rem;line-height:1.45;color:#fff;font-weight:500}
-  .card p small{display:block;color:var(--muted);font-weight:400;font-size:.82rem;margin-top:.15rem}
+  .card p small{display:block;color:var(--muted);font-weight:400;font-size:.8rem;margin-top:.15rem}
 
-  /* map */
-  .map-card{
-    margin-top:1.1rem;
-    border:1px solid var(--line);
-    border-radius:20px;
-    overflow:hidden;
-    background:#0b1a27;
-  }
-  .map-card iframe{
-    display:block;width:100%;height:230px;border:0;
-    filter:grayscale(.35) contrast(.95) brightness(.92);
-  }
-  .map-foot{
-    display:flex;align-items:center;justify-content:space-between;gap:1rem;
-    padding:.85rem 1rem;
-    border-top:1px solid var(--line);
-    font-size:.86rem;color:var(--muted);
-  }
+  .map-card{margin-top:1.1rem;border-radius:24px;overflow:hidden}
+  .map-card iframe{display:block;width:100%;height:clamp(190px,30vh,240px);border:0;filter:grayscale(.3) contrast(.95) brightness(.9)}
+  .map-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 1rem;border-top:1px solid rgba(255,255,255,.1);font-size:.84rem;color:var(--muted)}
   .map-foot a{color:var(--gold);text-decoration:none;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:.35rem}
   .map-foot a:hover{text-decoration:underline}
   .map-foot svg{width:14px;height:14px}
+  .cal-link{display:inline-block;margin-top:1rem;font-size:.85rem;color:var(--gold);text-decoration:none;font-weight:600}
+  .cal-link:hover{text-decoration:underline}
 
-  /* countdown */
-  .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:1.8rem;max-width:520px}
-  .cd{
-    text-align:center;
-    border:1px solid var(--line);
-    border-radius:16px;
-    padding:.9rem .3rem .8rem;
-    background:var(--card);
-  }
-  .cd b{
-    display:block;
-    font-family:var(--serif);
-    font-weight:500;
-    font-size:clamp(1.6rem,7vw,2.3rem);
-    line-height:1;
-    font-variant-numeric:tabular-nums;
-    color:var(--gold-2);
-  }
-  .cd span{display:block;margin-top:.4rem;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  /* cuenta regresiva */
+  .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:1.7rem;max-width:540px}
+  .cd{text-align:center;padding:.9rem .3rem .8rem;border-radius:18px}
+  .cd b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,7vw,2.3rem);line-height:1;font-variant-numeric:tabular-nums;color:var(--gold-2)}
+  .cd span{display:block;margin-top:.4rem;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 
   /* rsvp */
-  .rsvp{
-    text-align:center;
-    padding:3.4rem 1.5rem;
-    border:1px solid var(--line);
-    border-radius:26px;
-    background:
-      radial-gradient(420px 260px at 50% 0%, rgba(217,178,107,.12), transparent 70%),
-      rgba(255,255,255,.025);
-  }
+  .rsvp{text-align:center;padding:clamp(2.2rem,6vw,3.4rem) clamp(1.2rem,5vw,2.6rem)}
   .rsvp h2{margin-bottom:.6rem}
   .rsvp .lead{margin-inline:auto}
   .rsvp .btn{margin-top:.6rem}
-  .rsvp .phone{display:block;margin-top:1rem;font-size:.84rem;color:var(--muted)}
+  .rsvp .phone{display:block;margin-top:1rem;font-size:.82rem;color:var(--muted)}
   .rsvp .phone a{color:var(--gold);text-decoration:none}
+  .rsvp .hello{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--gold-2);margin:0 0 .4rem}
 
-  footer{
-    padding:3rem 0 calc(6.5rem + env(safe-area-inset-bottom));
-    text-align:center;
-    color:var(--muted);
-    font-size:.82rem;
-    border-top:1px solid rgba(255,255,255,.05);
-  }
+  footer{padding:3rem 0 calc(7rem + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:.8rem;border-top:1px solid rgba(255,255,255,.06)}
   footer .sig{font-family:var(--serif);font-style:italic;color:var(--cream);font-size:1.05rem;margin:0 0 .3rem}
 
-  /* floating controls */
+  /* dock */
   .dock{
-    position:fixed;
-    left:50%;bottom:calc(.9rem + env(safe-area-inset-bottom));
-    transform:translateX(-50%);
-    z-index:50;
-    display:flex;gap:.5rem;
-    padding:.4rem;
-    border-radius:999px;
-    background:rgba(9,20,31,.82);
-    border:1px solid var(--line);
-    backdrop-filter:blur(14px);
-    box-shadow:0 16px 40px -14px rgba(0,0,0,.8);
+    position:fixed;left:50%;bottom:calc(.9rem + env(safe-area-inset-bottom));z-index:50;
+    transform:translateX(-50%) translateY(16px);opacity:0;
+    display:flex;gap:.4rem;padding:.4rem;border-radius:999px;
+    transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1);
   }
+  body.opened .dock, html.intro-seen .dock{opacity:1;transform:translateX(-50%) translateY(0)}
   .dock button{
-    display:inline-flex;align-items:center;gap:.45rem;
-    font:inherit;font-size:.8rem;font-weight:600;
-    color:var(--cream);
-    background:transparent;border:0;
-    padding:.6rem .95rem;border-radius:999px;
-    cursor:pointer;
+    display:inline-flex;align-items:center;gap:.45rem;min-height:44px;
+    font:inherit;font-size:.8rem;font-weight:600;color:var(--cream);
+    background:transparent;border:0;padding:.6rem .95rem;border-radius:999px;cursor:pointer;
     -webkit-tap-highlight-color:transparent;
   }
-  .dock button:hover{background:rgba(255,255,255,.07)}
-  .dock button[aria-pressed="true"]{background:rgba(217,178,107,.16);color:var(--gold-2)}
+  .dock button:hover{background:rgba(255,255,255,.08)}
+  .dock button[aria-pressed="true"]{background:rgba(242,200,121,.18);color:var(--gold-2)}
   .dock svg{width:16px;height:16px;flex:none}
   .eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
   .eq i{display:block;width:2px;background:currentColor;border-radius:2px;height:4px}
@@ -329,154 +399,246 @@
   .dock button[aria-pressed="true"] .eq i:nth-child(4){animation-delay:.45s}
   @keyframes eq{0%,100%{height:4px}50%{height:12px}}
 
-  /* reveal */
-  .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease, transform .8s ease}
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s ease, transform .8s ease}
   .reveal.in{opacity:1;transform:none}
 
-  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+  @media (max-width:560px){
+    .santa-wrap{width:92vw;right:-38vw;bottom:-8vh;opacity:.16;filter:blur(1.5px);animation:none}
+    .aurora i{opacity:.42}
+    .gift-tag{right:-14px}
+  }
 
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     .reveal{opacity:1;transform:none;transition:none}
-    .scroll-cue span,.dock button[aria-pressed="true"] .eq i{animation:none}
+    .scroll-cue span,.dock button[aria-pressed="true"] .eq i,.santa-arm,.santa-wrap,.aurora i,.gift-glow{animation:none}
+    .page{transition:none}
+    .gift-lid{transition:none}
   }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <canvas id="stars" aria-hidden="true"></canvas>
-  <div class="hero-inner">
-    <p class="eyebrow">Cristian Mora te invita</p>
+<!-- Fondo -->
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="snow" aria-hidden="true"></canvas>
 
-    <svg class="star-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <path d="M32 2l6.6 21.4L60 30l-21.4 6.6L32 62l-6.6-25.4L4 30l21.4-6.6z" fill="url(#g)"/>
-      <defs><linearGradient id="g" x1="10" y1="6" x2="54" y2="58"><stop stop-color="#f4dda8"/><stop offset="1" stop-color="#c99a4e"/></linearGradient></defs>
-    </svg>
+<div class="santa-wrap" aria-hidden="true">
+  <svg viewBox="0 0 400 480" fill="none">
+    <defs>
+      <linearGradient id="coat" x1="120" y1="340" x2="280" y2="480" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#E23A5E"/><stop offset="1" stop-color="#8E1230"/>
+      </linearGradient>
+      <linearGradient id="hat" x1="140" y1="130" x2="270" y2="230" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#F04E71"/><stop offset="1" stop-color="#A8173C"/>
+      </linearGradient>
+    </defs>
+    <!-- cuerpo -->
+    <path d="M104 480c0-84 42-138 96-138s96 54 96 138z" fill="url(#coat)"/>
+    <path d="M168 356v124M232 356v124" stroke="#FFF7EC" stroke-width="12" stroke-linecap="round" opacity=".9"/>
+    <path d="M150 380h100" stroke="#F2C879" stroke-width="12" stroke-linecap="round"/>
+    <rect x="188" y="374" width="24" height="24" rx="5" fill="#F2C879"/>
+    <!-- brazo que saluda -->
+    <g class="santa-arm">
+      <path d="M126 372c-34 8-56 34-60 68" stroke="#B0183C" stroke-width="30" stroke-linecap="round"/>
+      <circle cx="64" cy="446" r="19" fill="#F7C9A9"/>
+      <circle cx="64" cy="446" r="19" fill="#FFF7EC" opacity=".25"/>
+    </g>
+    <!-- brazo derecho -->
+    <path d="M274 372c30 10 48 36 52 68" stroke="#B0183C" stroke-width="30" stroke-linecap="round"/>
+    <circle cx="330" cy="446" r="18" fill="#F7C9A9"/>
+    <!-- cabeza -->
+    <circle cx="200" cy="262" r="70" fill="#F7C9A9"/>
+    <circle cx="156" cy="276" r="13" fill="#F08A8A" opacity=".5"/>
+    <circle cx="244" cy="276" r="13" fill="#F08A8A" opacity=".5"/>
+    <!-- barba -->
+    <path d="M132 262c0 74 30 122 68 122s68-48 68-122c-18 24-40 34-68 34s-50-10-68-34z" fill="#FFF7EC"/>
+    <path d="M160 306c12 10 26 14 40 14s28-4 40-14" stroke="#E8DECF" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <!-- bigote -->
+    <ellipse cx="176" cy="286" rx="24" ry="12" fill="#FFF7EC" transform="rotate(-12 176 286)"/>
+    <ellipse cx="224" cy="286" rx="24" ry="12" fill="#FFF7EC" transform="rotate(12 224 286)"/>
+    <!-- nariz -->
+    <circle cx="200" cy="278" r="11" fill="#E98B7A"/>
+    <!-- ojos -->
+    <circle cx="176" cy="250" r="6" fill="#2A1A1A"/>
+    <circle cx="224" cy="250" r="6" fill="#2A1A1A"/>
+    <circle cx="178" cy="248" r="2" fill="#fff"/>
+    <circle cx="226" cy="248" r="2" fill="#fff"/>
+    <!-- cejas -->
+    <path d="M164 236c8-6 18-6 26-1M210 235c8-5 18-5 26 1" stroke="#FFF7EC" stroke-width="7" stroke-linecap="round"/>
+    <!-- gorro -->
+    <path d="M128 218c0-46 32-82 72-82s72 36 72 82" fill="url(#hat)"/>
+    <path d="M118 218h164v22H118z" fill="#FFF7EC"/>
+    <path d="M264 218c30-4 48-28 44-58" stroke="#C21F45" stroke-width="22" stroke-linecap="round"/>
+    <circle cx="306" cy="154" r="19" fill="#FFF7EC"/>
+  </svg>
+</div>
 
-    <h1>Compartir<br><em>Navideño</em></h1>
-    <p class="hero-sub">Navidad en Neiva</p>
-
-    <div class="divider" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8l2.2 7.1L21.3 11l-7.1 2.2L12 20.3l-2.2-7.1L2.7 11l7.1-2.2z"/></svg>
-    </div>
-
-    <p class="when"><strong>Domingo 20 de diciembre</strong> · 9:00 – 10:30 a. m.</p>
-    <p class="where">Conjunto Residencial Altos de la Colina · Neiva</p>
-
-    <div class="hero-cta">
-      <a class="btn btn-gold" href="https://wa.me/573219615989?text=Hola%20Cristian%2C%20confirmo%20mi%20asistencia%20al%20Compartir%20Navide%C3%B1o%20del%20domingo%2020%20de%20diciembre%20en%20Altos%20de%20la%20Colina." target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.2-.3.3-.5v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1 1.9-.7 3.1.3 1.2 1 2.4 2.1 3.4 1.6 1.5 3.4 2.3 4.7 2.4 1 .1 1.9-.4 2.4-1.2.2-.3.3-.7.3-1v-.4c-.1-.1-.2-.2-.4-.3Z"/></svg>
-        Confirmar asistencia
-      </a>
-      <a class="btn btn-ghost" href="#lugar">Ver ubicación</a>
-    </div>
+<!-- Intro: regalo -->
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Abre tu invitación">
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="intro-inner">
+    <p class="intro-kicker">Tienes un regalo</p>
+    <button class="gift" id="giftBtn" type="button" aria-label="Abrir la invitación">
+      <span class="gift-glow" aria-hidden="true"></span>
+      <span class="gift-box" aria-hidden="true">
+        <span class="gift-lid">
+          <span class="bow"><span class="bow-knot"></span></span>
+        </span>
+        <span class="gift-body">
+          <span class="ribbon-v"></span>
+          <span class="ribbon-h"></span>
+        </span>
+        <span class="gift-tag">Para <span data-guest>ti</span></span>
+      </span>
+    </button>
+    <p class="intro-sub">Toca el regalo para abrir tu invitación</p>
+    <button class="intro-skip" id="skipIntro" type="button">Entrar sin animación</button>
   </div>
+</div>
 
-  <a class="scroll-cue" href="#mensaje" aria-label="Desliza para ver la invitación">Desliza<span></span></a>
-</header>
+<div class="page">
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="for-line">Una invitación para <b data-guest>ti</b></p>
+      <span class="eyebrow">Cristian Mora te invita</span>
 
-<main>
-  <section id="mensaje">
-    <div class="wrap reveal">
-      <p class="kicker">La invitación</p>
-      <h2>Una mañana para estar juntos</h2>
-      <p class="lead">
-        Te invitamos a nuestro <strong>Compartir Navideño</strong>: una mañana para compartir en familia,
-        entender el verdadero significado de la Navidad y celebrar juntos esta fecha tan especial.
-      </p>
+      <svg class="star-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 2l6.6 21.4L60 30l-21.4 6.6L32 62l-6.6-25.4L4 30l21.4-6.6z" fill="url(#starg)"/>
+        <defs><linearGradient id="starg" x1="10" y1="6" x2="54" y2="58"><stop stop-color="#FFF3D6"/><stop offset="1" stop-color="#D9A94E"/></linearGradient></defs>
+      </svg>
 
-      <blockquote class="verse">
-        <p>«Porque un niño nos es nacido, hijo nos es dado, y el principado sobre su hombro; y se llamará su nombre Admirable, Consejero, Dios Fuerte, Padre Eterno, Príncipe de Paz.»</p>
-        <cite>Isaías 9:6</cite>
-      </blockquote>
-    </div>
-  </section>
+      <h1>Compartir<br><em>Navideño</em></h1>
+      <p class="hero-sub">Navidad en Neiva</p>
 
-  <section id="lugar">
-    <div class="wrap reveal">
-      <p class="kicker">Los detalles</p>
-      <h2>Cuándo y dónde</h2>
-
-      <div class="cards">
-        <div class="card">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></div>
-          <h3>Fecha</h3>
-          <p>Domingo 20 de diciembre<small>2026</small></p>
-        </div>
-        <div class="card">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-          <h3>Hora</h3>
-          <p>9:00 – 10:30 a. m.<small>Hora de Colombia</small></p>
-        </div>
-        <div class="card">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
-          <h3>Lugar</h3>
-          <p>Altos de la Colina<small>Conjunto Residencial · Neiva</small></p>
-        </div>
+      <div class="divider" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8l2.2 7.1L21.3 11l-7.1 2.2L12 20.3l-2.2-7.1L2.7 11l7.1-2.2z"/></svg>
       </div>
 
-      <div class="map-card">
-        <iframe
-          title="Mapa: Conjunto Residencial Altos de la Colina, Neiva"
-          src="https://www.google.com/maps?q=Conjunto%20Residencial%20Altos%20de%20la%20Colina%2C%20Neiva&z=16&output=embed"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          allowfullscreen></iframe>
-        <div class="map-foot">
-          <span>Altos de la Colina, Neiva</span>
-          <a href="https://maps.app.goo.gl/Pie4jhJ9uc52K3Z19" target="_blank" rel="noopener">
-            Abrir en Maps
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </a>
-        </div>
-      </div>
+      <p class="when"><strong>Domingo 20 de diciembre</strong> · 9:00 – 10:30 a. m.</p>
+      <p class="where">Conjunto Residencial Altos de la Colina · Neiva</p>
 
-      <p style="margin:1.1rem 0 0;font-size:.88rem;color:var(--muted)">
-        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Compartir%20Navide%C3%B1o%20%C2%B7%20Neiva&dates=20261220T140000Z/20261220T153000Z&details=Una%20ma%C3%B1ana%20para%20compartir%20en%20familia%20y%20entender%20el%20verdadero%20significado%20de%20la%20Navidad.&location=Conjunto%20Residencial%20Altos%20de%20la%20Colina%2C%20Neiva" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none;font-weight:600">
-          + Añadir a mi calendario
-        </a>
-      </p>
-    </div>
-  </section>
-
-  <section id="cuenta">
-    <div class="wrap reveal">
-      <p class="kicker">Falta poco</p>
-      <h2>Nos vemos pronto</h2>
-      <div class="countdown" id="countdown" aria-live="polite">
-        <div class="cd"><b id="cd-d">–</b><span>Días</span></div>
-        <div class="cd"><b id="cd-h">–</b><span>Horas</span></div>
-        <div class="cd"><b id="cd-m">–</b><span>Min</span></div>
-        <div class="cd"><b id="cd-s">–</b><span>Seg</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="rsvp">
-    <div class="wrap reveal">
-      <div class="rsvp">
-        <p class="kicker">Confirma tu asistencia</p>
-        <h2>¿Nos acompañas?</h2>
-        <p class="lead">Escríbele a Cristian por WhatsApp para reservar tu lugar. Será un gusto compartir contigo.</p>
-        <a class="btn btn-gold" href="https://wa.me/573219615989?text=Hola%20Cristian%2C%20confirmo%20mi%20asistencia%20al%20Compartir%20Navide%C3%B1o%20del%20domingo%2020%20de%20diciembre%20en%20Altos%20de%20la%20Colina." target="_blank" rel="noopener">
+      <div class="hero-cta">
+        <a class="btn btn-gold" data-rsvp href="https://wa.me/573219615989" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.2-.3.3-.5v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1 1.9-.7 3.1.3 1.2 1 2.4 2.1 3.4 1.6 1.5 3.4 2.3 4.7 2.4 1 .1 1.9-.4 2.4-1.2.2-.3.3-.7.3-1v-.4c-.1-.1-.2-.2-.4-.3Z"/></svg>
-          Escribir a Cristian
+          Confirmar asistencia
         </a>
-        <span class="phone">o al <a href="tel:+573219615989">+57 321 961 5989</a></span>
+        <a class="btn btn-glass" href="#lugar">Ver ubicación</a>
       </div>
     </div>
-  </section>
-</main>
+    <a class="scroll-cue" href="#mensaje" aria-label="Desliza para ver la invitación">Desliza<span></span></a>
+  </header>
 
-<footer>
-  <div class="wrap">
-    <p class="sig">Con cariño, Cristian Mora</p>
-    <p>Compartir Navideño · Neiva · 20 de diciembre de 2026</p>
-  </div>
-</footer>
+  <main>
+    <section id="mensaje">
+      <div class="wrap reveal">
+        <p class="kicker">La invitación</p>
+        <h2>Una mañana para estar juntos</h2>
+        <p class="lead">
+          Te invitamos a nuestro <strong>Compartir Navideño</strong>: una mañana para compartir en familia,
+          entender el verdadero significado de la Navidad y celebrar juntos esta fecha tan especial.
+        </p>
 
-<div class="dock" role="group" aria-label="Controles de la invitación">
+        <blockquote class="verse">
+          <p>«Porque un niño nos es nacido, hijo nos es dado, y el principado sobre su hombro; y se llamará su nombre Admirable, Consejero, Dios Fuerte, Padre Eterno, Príncipe de Paz.»</p>
+          <cite>Isaías 9:6</cite>
+        </blockquote>
+
+        <div class="pass glass">
+          <p class="pass-kicker">Pase personalizado</p>
+          <div class="pass-row">
+            <span>Mi nombre es</span>
+            <strong>Cristian Mora</strong>
+          </div>
+          <div class="pass-row">
+            <label for="guestName" style="position:absolute;left:-9999px">Tu nombre</label>
+            <span>El nombre de mis invitados es</span>
+            <input id="guestName" type="text" maxlength="60" autocomplete="name" placeholder="escribe tu nombre" data-guest-input>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lugar">
+      <div class="wrap reveal">
+        <p class="kicker">Los detalles</p>
+        <h2>Cuándo y dónde</h2>
+
+        <div class="cards">
+          <div class="card glass">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></div>
+            <h3>Fecha</h3>
+            <p>Domingo 20 de diciembre<small>2026</small></p>
+          </div>
+          <div class="card glass">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <h3>Hora</h3>
+            <p>9:00 – 10:30 a. m.<small>Hora de Colombia</small></p>
+          </div>
+          <div class="card glass">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+            <h3>Lugar</h3>
+            <p>Altos de la Colina<small>Conjunto Residencial · Neiva</small></p>
+          </div>
+        </div>
+
+        <div class="map-card glass">
+          <iframe
+            title="Mapa: Conjunto Residencial Altos de la Colina, Neiva"
+            src="https://www.google.com/maps?q=Conjunto%20Residencial%20Altos%20de%20la%20Colina%2C%20Neiva&z=16&output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <div class="map-foot">
+            <span>Altos de la Colina, Neiva</span>
+            <a href="https://maps.app.goo.gl/Pie4jhJ9uc52K3Z19" target="_blank" rel="noopener">
+              Abrir en Maps
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <a class="cal-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Compartir%20Navide%C3%B1o%20%C2%B7%20Neiva&dates=20261220T140000Z/20261220T153000Z&details=Una%20ma%C3%B1ana%20para%20compartir%20en%20familia%20y%20entender%20el%20verdadero%20significado%20de%20la%20Navidad.&location=Conjunto%20Residencial%20Altos%20de%20la%20Colina%2C%20Neiva" target="_blank" rel="noopener">+ Añadir a mi calendario</a>
+      </div>
+    </section>
+
+    <section id="cuenta">
+      <div class="wrap reveal">
+        <p class="kicker">Falta poco</p>
+        <h2>Nos vemos pronto</h2>
+        <div class="countdown" id="countdown" aria-live="polite">
+          <div class="cd glass"><b id="cd-d">–</b><span>Días</span></div>
+          <div class="cd glass"><b id="cd-h">–</b><span>Horas</span></div>
+          <div class="cd glass"><b id="cd-m">–</b><span>Min</span></div>
+          <div class="cd glass"><b id="cd-s">–</b><span>Seg</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rsvp">
+      <div class="wrap reveal">
+        <div class="rsvp glass">
+          <p class="kicker">Confirma tu asistencia</p>
+          <p class="hello" id="helloLine">¡Hola!</p>
+          <h2>¿Nos acompañas?</h2>
+          <p class="lead">Escríbele a Cristian por WhatsApp para reservar tu lugar. Será un gusto compartir contigo.</p>
+          <a class="btn btn-gold" data-rsvp href="https://wa.me/573219615989" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.2-.3.3-.5v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1 1.9-.7 3.1.3 1.2 1 2.4 2.1 3.4 1.6 1.5 3.4 2.3 4.7 2.4 1 .1 1.9-.4 2.4-1.2.2-.3.3-.7.3-1v-.4c-.1-.1-.2-.2-.4-.3Z"/></svg>
+            Confirmar por WhatsApp
+          </a>
+          <span class="phone">o al <a href="tel:+573219615989">+57 321 961 5989</a></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="sig">Con cariño, Cristian Mora</p>
+      <p>Compartir Navideño · Neiva · 20 de diciembre de 2026</p>
+    </div>
+  </footer>
+</div>
+
+<div class="dock glass" role="group" aria-label="Controles de la invitación">
   <button id="musicBtn" type="button" aria-pressed="false" aria-label="Música: reproducir">
     <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     <span id="musicLabel">Música</span>
@@ -487,50 +649,85 @@
   </button>
 </div>
 
+<noscript><style>#intro{display:none!important}html.intro-pending body{overflow:auto!important}.page,.dock{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
+
 <script>
 (() => {
   "use strict";
-
-  /* ---------- Estrellas del hero ---------- */
-  const canvas = document.getElementById("stars");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (canvas && canvas.getContext) {
-    const ctx = canvas.getContext("2d");
-    let w, h, stars = [], raf = null;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  /* ---------- Nombre del invitado ---------- */
+  const params = new URLSearchParams(location.search);
+  const guestInput = document.getElementById("guestName");
+  const guestEls = document.querySelectorAll("[data-guest]");
+  const helloLine = document.getElementById("helloLine");
+  const rsvpLinks = document.querySelectorAll("[data-rsvp]");
+  let guest = (params.get("invitado") || params.get("para") || "").trim();
+  try { guest = guest || (localStorage.getItem("cn_guest") || ""); } catch (e) {}
+
+  function applyGuest(name) {
+    guest = name.trim().slice(0, 60);
+    guestEls.forEach(el => { el.textContent = guest || "ti"; });
+    if (guestInput && guestInput.value !== guest) guestInput.value = guest;
+    helloLine.textContent = guest ? "¡Hola, " + guest + "!" : "¡Hola!";
+    const msg = guest
+      ? "Hola Cristian, mi nombre es " + guest + " y confirmo mi asistencia al Compartir Navideño del domingo 20 de diciembre en Altos de la Colina."
+      : "Hola Cristian, confirmo mi asistencia al Compartir Navideño del domingo 20 de diciembre en Altos de la Colina.";
+    const url = "https://wa.me/573219615989?text=" + encodeURIComponent(msg);
+    rsvpLinks.forEach(a => { a.href = url; });
+    try { localStorage.setItem("cn_guest", guest); } catch (e) {}
+  }
+  if (guest) applyGuest(guest);
+  if (guestInput) guestInput.addEventListener("input", e => applyGuest(e.target.value));
+
+  /* ---------- Nieve ---------- */
+  const snow = document.getElementById("snow");
+  if (snow && snow.getContext) {
+    const ctx = snow.getContext("2d");
+    let w, h, flakes = [], raf = null;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const count = () => innerWidth < 600 ? 70 : 130;
 
     function size() {
-      const hero = canvas.parentElement;
-      w = hero.clientWidth; h = hero.clientHeight;
-      canvas.width = w * dpr; canvas.height = h * dpr;
+      w = innerWidth; h = innerHeight;
+      snow.width = w * dpr; snow.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      stars = Array.from({ length: Math.min(70, Math.round(w * h / 14000)) }, () => ({
+      flakes = Array.from({ length: count() }, () => ({
         x: Math.random() * w,
-        y: Math.random() * h * 0.92,
-        r: Math.random() * 1.5 + 0.35,
-        a: Math.random() * 0.6 + 0.15,
+        y: Math.random() * h,
+        r: Math.random() * 2.2 + 0.7,
+        vy: Math.random() * 0.55 + 0.25,
+        vx: Math.random() * 0.35 - 0.17,
+        a: Math.random() * 0.55 + 0.25,
         p: Math.random() * Math.PI * 2,
-        s: Math.random() * 0.015 + 0.004
+        s: Math.random() * 0.02 + 0.006
       }));
     }
 
     function draw() {
       ctx.clearRect(0, 0, w, h);
-      for (const st of stars) {
-        st.p += st.s;
-        const a = st.a * (0.55 + 0.45 * Math.sin(st.p));
+      for (const f of flakes) {
+        f.p += f.s;
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(f.p) * 0.35;
+        if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+        if (f.x > w + 4) f.x = -4;
+        if (f.x < -4) f.x = w + 4;
         ctx.beginPath();
-        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(240,212,154," + a.toFixed(3) + ")";
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255,247,236," + f.a.toFixed(3) + ")";
         ctx.fill();
       }
-      raf = requestAnimationFrame(draw);
+      if (!reduce) raf = requestAnimationFrame(draw);
     }
 
     size();
-    if (reduce) { draw(); cancelAnimationFrame(raf); }
-    else draw();
-    addEventListener("resize", () => { size(); if (reduce) draw(); });
+    draw();
+    addEventListener("resize", size);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) { cancelAnimationFrame(raf); }
+      else if (!reduce) { cancelAnimationFrame(raf); draw(); }
+    });
   }
 
   /* ---------- Cuenta regresiva ---------- */
@@ -569,11 +766,8 @@
   document.getElementById("shareBtn").addEventListener("click", async () => {
     const url = location.href;
     try {
-      if (navigator.share) {
-        await navigator.share({ title: "Compartir Navideño · Neiva", text: shareText, url });
-        return;
-      }
-    } catch (e) { /* usuario canceló */ }
+      if (navigator.share) { await navigator.share({ title: "Compartir Navideño · Neiva", text: shareText, url }); return; }
+    } catch (e) {}
     location.href = "https://wa.me/?text=" + encodeURIComponent(shareText + " " + url);
   });
 
@@ -595,7 +789,6 @@
     master = ac.createGain(); master.gain.value = 0.55;
     const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3400;
     master.connect(lp); lp.connect(ac.destination);
-
     wet = ac.createGain(); wet.gain.value = 0.26;
     const delay = ac.createDelay(1.2); delay.delayTime.value = 0.44;
     const fb = ac.createGain(); fb.gain.value = 0.34;
@@ -616,8 +809,7 @@
     g2.gain.linearRampToValueAtTime(gain * 0.22, t + 0.008);
     g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.8);
     o.connect(g); o2.connect(g2);
-    g.connect(master); g2.connect(master);
-    g.connect(wet.delay);
+    g.connect(master); g2.connect(master); g.connect(wet.delay);
     o.start(t); o.stop(t + 2); o2.start(t); o2.stop(t + 0.9);
   }
 
@@ -647,40 +839,105 @@
     }
   }
 
-  async function start() {
+  async function startMusic() {
+    if (playing) return;
     if (!ac) initAudio();
     await ac.resume();
     nextTime = ac.currentTime + 0.12;
     playing = true;
     pump();
     timer = setInterval(pump, 240);
+    btn.setAttribute("aria-pressed", "true");
+    btn.setAttribute("aria-label", "Música: pausar");
+    label.textContent = "Pausar";
   }
 
-  function stop() {
+  function stopMusic() {
     playing = false;
     clearInterval(timer); timer = null;
     if (ac) { try { ac.suspend(); } catch (e) {} }
+    btn.setAttribute("aria-pressed", "false");
+    btn.setAttribute("aria-label", "Música: reproducir");
+    label.textContent = "Música";
   }
 
-  btn.addEventListener("click", async () => {
-    if (!playing) {
-      await start();
-      btn.setAttribute("aria-pressed", "true");
-      btn.setAttribute("aria-label", "Música: pausar");
-      label.textContent = "Pausar";
-    } else {
-      stop();
-      btn.setAttribute("aria-pressed", "false");
-      btn.setAttribute("aria-label", "Música: reproducir");
-      label.textContent = "Música";
-    }
-  });
-
+  btn.addEventListener("click", () => { playing ? stopMusic() : startMusic(); });
   document.addEventListener("visibilitychange", () => {
     if (!ac) return;
     if (document.hidden && playing) ac.suspend();
     else if (!document.hidden && playing) ac.resume();
   });
+
+  /* ---------- Intro: abrir regalo ---------- */
+  const intro = document.getElementById("intro");
+  const gift = document.getElementById("giftBtn");
+  const skip = document.getElementById("skipIntro");
+  let opened = false;
+
+  function reveal() {
+    if (opened) return;
+    opened = true;
+    try { sessionStorage.setItem("cn_intro", "1"); } catch (e) {}
+    document.documentElement.classList.remove("intro-pending");
+    document.body.classList.add("opened");
+    intro.classList.add("done");
+    setTimeout(() => { intro.style.display = "none"; }, 800);
+  }
+
+  function openGift() {
+    if (opened) return;
+    gift.classList.add("opening");
+    burst();
+    startMusic();
+    setTimeout(reveal, reduce ? 150 : 750);
+  }
+
+  gift.addEventListener("click", openGift);
+  skip.addEventListener("click", reveal);
+
+  if (document.documentElement.classList.contains("intro-seen")) {
+    document.body.classList.add("opened");
+  }
+
+  /* confeti */
+  const conf = document.getElementById("confetti");
+  function burst() {
+    if (reduce || !conf || !conf.getContext) return;
+    const c = conf.getContext("2d");
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    conf.width = innerWidth * dpr; conf.height = innerHeight * dpr;
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const colors = ["#F2C879", "#FFE3AE", "#FF6B8A", "#1FB8A6", "#7C5CFF", "#FFF7EC"];
+    const cx = innerWidth / 2, cy = innerHeight / 2 + 40;
+    const parts = Array.from({ length: 90 }, () => {
+      const a = Math.random() * Math.PI * 2, sp = Math.random() * 9 + 3;
+      return {
+        x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3,
+        w: Math.random() * 8 + 3, h: Math.random() * 5 + 3,
+        rot: Math.random() * Math.PI, vr: Math.random() * 0.3 - 0.15,
+        col: colors[Math.floor(Math.random() * colors.length)],
+        life: 1
+      };
+    });
+    const t0 = performance.now();
+    function frame(now) {
+      const dt = Math.min((now - t0) / 1000, 2);
+      c.clearRect(0, 0, innerWidth, innerHeight);
+      let alive = false;
+      for (const p of parts) {
+        p.vy += 18 * dt; p.vx *= 0.985; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+        p.life = Math.max(0, 1 - dt * 0.55);
+        if (p.life > 0.02) alive = true;
+        c.save(); c.translate(p.x, p.y); c.rotate(p.rot);
+        c.globalAlpha = p.life; c.fillStyle = p.col;
+        c.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        c.restore();
+      }
+      if (alive) requestAnimationFrame(frame);
+      else c.clearRect(0, 0, innerWidth, innerHeight);
+    }
+    requestAnimationFrame(frame);
+  }
 })();
 </script>
 </body>
