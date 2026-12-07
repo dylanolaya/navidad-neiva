@@ -12,9 +12,10 @@ Se usa sin modificaciones, en bucle, como música de fondo de una invitación pr
 
 ## Tipografías
 
-- **Playfair Display** — licencia SIL Open Font License, incluida en `assets/fonts/OFL.txt`.
-- **Inter** — licencia SIL Open Font License.
+- **Mountains of Christmas** — Apache License 2.0, incluida en `assets/fonts/LICENSE-mountainsofchristmas.txt`.
+- **Great Vibes** — SIL Open Font License, incluida en `assets/fonts/OFL-greatvibes.txt`.
+- **Nunito** — SIL Open Font License, incluida en `assets/fonts/OFL-nunito.txt`.
 
 ## Ilustraciones
 
-Las montañas, los pinos, la casita y Papá Noel son ilustraciones SVG originales creadas para esta invitación. Papá Noel está animado con CSS (saludo y parpadeo).
+Las montañas, los pinos, la casita, el regalo y Papá Noel son SVG y CSS originales creados para esta invitación. Papá Noel saluda y parpadea con animaciones CSS. No se usan imágenes externas.

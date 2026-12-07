@@ -1,35 +1,51 @@
-# Plan · Invitación "Compartir Navideño" · Neiva
+# Plan · Compartir Navideño · La Biblia Dice
 
-## Datos confirmados
-- **Organiza:** Cristian Mora · +57 321 961 5989
+## Datos
+
+- **Organiza:** La Biblia Dice
 - **Evento:** Compartir Navideño
-- **Fecha:** domingo 20 de diciembre de 2026
+- **Fecha:** sábado 12 de diciembre de 2026
 - **Hora:** 9:00 – 10:30 a. m.
 - **Lugar:** Conjunto Residencial Altos de la Colina, Neiva
 - **Mapa:** https://maps.app.goo.gl/Pie4jhJ9uc52K3Z19 (2.9384872, -75.2425075)
-- **Mensaje:** el verdadero significado de la Navidad, en familia.
+- **Versículo:** Salmos 133:1 · Reina-Valera 1960
+- **WhatsApp:** +57 321 961 5989
 
 ## Entregables
+
 | Archivo | Estado |
 |---|---|
-| `index.html` (invitación mobile-first) | Hecho |
-| `og-image.png` (vista previa WhatsApp 1200×630) | Hecho |
-| Música libre (MP3, ver `CREDITOS.md`) | Hecho |
-| Mapa pequeño visible + "Abrir en Maps" | Hecho |
-| Cuenta regresiva | Hecho |
-| RSVP por WhatsApp con mensaje prellenado | Hecho |
-| Botón compartir | Hecho |
-| `mensaje-whatsapp.txt` | Hecho |
-| `enlaces.md` | Hecho |
+| `index.html` (rediseño navideño, formulario y animaciones) | Hecho |
+| `supabase.sql` (tabla, RPC y permisos) | Hecho |
+| Confirmaciones en Supabase con deduplicación por nombre | Hecho |
+| Mensaje de WhatsApp con nombre e invitados | Hecho |
+| Filas dinámicas (Enter, + y ×) y total en vivo | Hecho |
+| `og-image.png` 1200×630 | Hecho |
+| Fuentes locales y créditos | Hecho |
+| `mensaje-whatsapp.txt`, `enlaces.md`, `README.md`, `CREDITOS.md` | Hecho |
 | Publicación en GitHub Pages | Pendiente de autenticación |
 
 ## Diseño
-- Paleta: azul noche, dorado y crema; acentos verde pino.
-- Tipografía: Playfair Display (títulos) + tipografía del sistema (texto).
-- Mobile-first, animaciones suaves, respeto a `prefers-reduced-motion`.
-- Sin dependencias externas salvo el mapa embebido y la fuente local.
+
+- Paleta: verde pino `#0E3B2E`, cranberry `#B5122F`, dorado `#D9A441`, crema `#FFF6E5`.
+- Tipografías: Mountains of Christmas (título), Great Vibes (acentos), Nunito (texto).
+- Estructura corta: héroe → invitación y versículo → lugar → confirmación → pie.
+- Cristal líquido en el panel del héroe, las tarjetas y los botones flotantes.
+- Botones circulares pequeños de música y compartir, sin texto.
+- Intro: regalo SVG/CSS que se abre; sin imágenes externas.
+- Animaciones de scroll con `IntersectionObserver`, parallax suave y `prefers-reduced-motion`.
+
+## Confirmaciones
+
+- Una fila por familia; `party_size = 1 + invitados`.
+- Nombre normalizado (sin tildes, minúsculas) como clave única: reenviar actualiza.
+- RPC `confirm_rsvp` inserta/actualiza y devuelve familias y asistentes.
+- RPC `get_totals` muestra el contador sin exponer nombres.
+- La tabla no es accesible directamente desde la página; RLS activo y solo `anon`.
+- Respaldo: si falla el guardado, el botón de WhatsApp queda disponible.
 
 ## Pendiente
-1. Autenticar GitHub (`gh auth login`) y publicar en Pages.
-2. Actualizar `og:image` con la URL absoluta.
-3. Pegar el enlace final en `mensaje-whatsapp.txt` y `enlaces.md`.
+
+1. Crear el proyecto en Supabase, ejecutar `supabase.sql` y pegar URL + anon key.
+2. Autenticar GitHub y publicar en Pages.
+3. Probar una confirmación real y revisar totales en Table Editor.
