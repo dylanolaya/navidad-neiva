@@ -14,12 +14,12 @@ create table if not exists public.rsvps (
   updated_at timestamptz not null default now()
 );
 
-comment on table public.rsvps is 'Confirmaciones del Compartir Navideño. Una fila por familia.';
+comment on table public.rsvps is 'Confirmaciones del Compartir Navideño. Una fila por envío (titular + invitados).';
 
 alter table public.rsvps enable row level security;
 revoke all on table public.rsvps from anon, authenticated;
 
--- Confirma o actualiza una familia y devuelve los totales.
+-- Confirma o actualiza un envío (titular + invitados) y devuelve los totales.
 create or replace function public.confirm_rsvp(p_name text, p_guests jsonb default '[]'::jsonb)
 returns jsonb
 language plpgsql
@@ -95,12 +95,67 @@ grant execute on function public.confirm_rsvp(text, jsonb) to anon;
 grant execute on function public.get_totals() to anon;
 
 -- Vista para revisar en el panel (no accesible desde la página).
-create or replace view public.resumen_asistencia as
+-- "confirmaciones" = envíos recibidos, no hogares: no sabemos si vienen en familia.
+drop view if exists public.resumen_asistencia;
+create view public.resumen_asistencia as
 select
-  count(*) as familias,
+  count(*) as confirmaciones,
   coalesce(sum(party_size), 0) as asistentes,
   coalesce(sum(party_size) - count(*), 0) as invitados,
   max(updated_at) as ultima_confirmacion
 from public.rsvps;
 
 revoke all on public.resumen_asistencia from anon, authenticated;
+
+-- ---------------------------------------------------------------
+-- Panel privado (panel.html)
+-- La clave se guarda como hash; nunca viaja en el HTML ni en el repo.
+-- ---------------------------------------------------------------
+create extension if not exists pgcrypto with schema extensions;
+
+create table if not exists public.app_secrets (
+  name text primary key,
+  value text not null
+);
+alter table public.app_secrets enable row level security;
+revoke all on table public.app_secrets from anon, authenticated;
+
+-- Lista de confirmaciones, solo con la clave correcta.
+create or replace function public.admin_rsvp(p_key text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare
+  v_ok boolean;
+begin
+  select exists (
+    select 1 from public.app_secrets
+    where name = 'admin_key'
+      and value = encode(digest(coalesce(p_key, ''), 'sha256'), 'hex')
+  ) into v_ok;
+
+  if not v_ok then
+    raise exception 'Clave incorrecta' using errcode = '28000';
+  end if;
+
+  return jsonb_build_object(
+    'households', (select count(*) from public.rsvps),
+    'attendees', (select coalesce(sum(party_size), 0) from public.rsvps),
+    'rows', (
+      select coalesce(jsonb_agg(jsonb_build_object(
+        'name', name,
+        'guests', guests,
+        'party_size', party_size,
+        'created_at', created_at,
+        'updated_at', updated_at
+      ) order by updated_at desc), '[]'::jsonb)
+      from public.rsvps
+    )
+  );
+end;
+$$;
+
+revoke all on function public.admin_rsvp(text) from public;
+grant execute on function public.admin_rsvp(text) to anon;

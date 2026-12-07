@@ -191,15 +191,16 @@
 
   h1{
     font-family:var(--display);font-weight:700;
-    font-size:clamp(3.2rem,13vw,6rem);line-height:.86;letter-spacing:.005em;margin:.1rem 0 0;
+    font-size:clamp(3.2rem,13vw,6rem);line-height:1.08;letter-spacing:.005em;margin:.1rem 0 0;
     color:var(--pine);
   }
   h1 em{
     display:block;font-family:var(--script);font-style:normal;font-weight:400;
-    font-size:1.22em;line-height:.95;letter-spacing:0;
+    font-size:1.22em;line-height:1.02;letter-spacing:0;
+    /* el degradado se pinta solo dentro de la caja: el padding evita cortar tildes y trazos altos */
+    padding:.16em 0 .06em;margin-top:.12em;
     background:linear-gradient(180deg,#E8B354,var(--gold-3) 62%,#7C4C0A);
     -webkit-background-clip:text;background-clip:text;color:transparent;
-    padding-bottom:.08em;
   }
   .hero-sub{
     margin:.35rem 0 0;font-family:var(--script);font-size:clamp(1.4rem,4.6vw,1.8rem);
@@ -208,15 +209,17 @@
   .divider{display:flex;align-items:center;justify-content:center;gap:.8rem;margin:1rem auto;color:var(--gold-3)}
   .divider::before,.divider::after{content:"";height:1px;width:min(76px,18vw);background:linear-gradient(90deg,transparent,rgba(184,126,34,.6),transparent)}
   .divider svg{width:13px;height:13px;flex:none}
+  .when,.where{display:flex;align-items:center;justify-content:center;gap:.35rem}
+  .when svg,.where svg{width:15px;height:15px;flex:none;color:var(--gold-3)}
   .when{font-size:clamp(.92rem,3.1vw,1.02rem);margin:0;color:var(--holly)}
   .when strong{font-weight:800;color:var(--pine)}
   .where{margin:.25rem 0 0;color:var(--muted);font-size:clamp(.8rem,2.8vw,.9rem)}
   .hero-cta{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;margin-top:1.3rem}
   .countdown{
-    display:inline-flex;align-items:center;gap:.4rem;margin:1rem 0 0;
+    display:inline-flex;align-items:center;gap:.35rem;margin:1rem 0 0;
     padding:.4rem .8rem;border-radius:999px;
     background:rgba(255,255,255,.5);border:1px solid rgba(14,59,46,.12);
-    font-size:.74rem;font-weight:700;color:var(--muted);
+    font-size:.74rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;
   }
   .countdown b{color:var(--cranberry);font-weight:800}
 
@@ -244,12 +247,17 @@
   .btn-wide{width:100%;margin-top:1.1rem}
 
   .scroll-cue{
-    position:absolute;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;
-    color:rgba(14,59,46,.6);font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;
-    display:flex;flex-direction:column;align-items:center;gap:.45rem;text-decoration:none;
+    position:absolute;left:50%;bottom:calc(.9rem + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;
+    width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+    color:var(--pine);text-decoration:none;
+    background:rgba(255,255,255,.58);border:1px solid rgba(14,59,46,.14);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    box-shadow:0 12px 26px -16px rgba(14,59,46,.6), inset 0 1px 0 #fff;
+    transition:background .2s ease;
   }
-  .scroll-cue span{display:block;width:1px;height:28px;background:linear-gradient(to bottom,rgba(184,126,34,.8),transparent);animation:drop 2.4s ease-in-out infinite}
-  @keyframes drop{0%,100%{opacity:.25;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+  .scroll-cue svg{width:18px;height:18px;animation:cue 2.4s ease-in-out infinite}
+  .scroll-cue:hover{background:#fff}
+  @keyframes cue{0%,100%{transform:translateY(-2px);opacity:.55}50%{transform:translateY(3px);opacity:1}}
 
   /* ---------- Secciones ---------- */
   section{position:relative;padding:clamp(2.5rem,7vw,4.4rem) 0}
@@ -260,6 +268,7 @@
     margin:0 0 .5rem;font-weight:800;
   }
   .kicker::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--gold);flex:none}
+  .kicker svg{width:13px;height:13px;flex:none;color:var(--gold-3)}
   h2{
     font-family:var(--script);font-weight:400;
     font-size:clamp(2.5rem,9vw,3.8rem);line-height:1;margin:0 0 .7rem;color:var(--pine);
@@ -286,7 +295,8 @@
   /* lugar */
   .place{margin-top:1.4rem;padding:1rem;border-radius:24px}
   .place-info{padding:.35rem .35rem .9rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1.2rem}
-  .place-info p{margin:0;font-size:.9rem;color:var(--muted)}
+  .place-info p{margin:0;font-size:.9rem;color:var(--muted);display:flex;gap:.5rem;align-items:flex-start}
+  .place-info svg{width:17px;height:17px;flex:none;color:var(--gold-3);margin-top:.15rem}
   .place-info strong{display:block;font-size:1rem;color:var(--pine);font-weight:800}
   .map-card{border-radius:18px;overflow:hidden;border:1px solid rgba(14,59,46,.1);background:#EAF4F0}
   .map-card iframe{display:block;width:100%;height:clamp(190px,30vh,240px);border:0}
@@ -379,10 +389,12 @@
     text-align:center;color:rgba(255,246,229,.68);font-size:.78rem;
     background:linear-gradient(180deg,#0E3B2E,#082A21);
   }
-  footer .sig{font-family:var(--script);font-style:normal;color:var(--gold-2);font-size:1.8rem;line-height:1.1;margin:.2rem 0 .3rem}
+  footer .lead-line{color:var(--gold-2);font-family:var(--script);font-size:1.5rem;line-height:1.2;margin:0 0 .5rem}
   footer p{margin:.2rem 0}
-  .foot-credits{margin:.9rem 0 0;font-size:.64rem;color:rgba(255,246,229,.4)}
-  .foot-credits a{color:rgba(255,246,229,.6);text-decoration:none;border-bottom:1px solid rgba(255,246,229,.25)}
+  .foot-actions{display:flex;justify-content:center;gap:.5rem;margin:.9rem 0 0}
+  .foot-actions a{color:rgba(255,246,229,.8);text-decoration:none;font-size:.72rem;display:inline-flex;align-items:center;gap:.3rem;padding:.35rem .7rem;border-radius:999px;border:1px solid rgba(255,246,229,.25)}
+  .foot-actions a:hover{color:var(--cream);border-color:rgba(255,246,229,.5)}
+  .foot-actions svg{width:13px;height:13px}
 
   /* ---------- Dock flotante ---------- */
   .dock{
@@ -565,7 +577,7 @@
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     .reveal{opacity:1;transform:none;transition:none}
-    .scroll-cue span,.santa,.santa-arm,.santa-eyes,.sun,.cloud,.gift,.gift-glow,.intro::after{animation:none}
+    .scroll-cue svg,.santa,.santa-arm,.santa-eyes,.sun,.cloud,.gift,.gift-glow,.intro::after{animation:none}
     .page{transition:none}
     .gift-lid,.gift-tag{transition:none}
     .dock,.gift-body{transition:none}
@@ -606,6 +618,9 @@
 
 <!-- Botones flotantes -->
 <div class="dock" aria-label="Acciones de la invitación">
+  <a class="dock-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Compartir%20Navide%C3%B1o%20%C2%B7%20La%20Biblia%20Dice&dates=20261212T140000Z/20261212T153000Z&details=Una%20ma%C3%B1ana%20para%20compartir%20en%20familia%20y%20celebrar%20la%20Navidad.&location=Conjunto%20Residencial%20Altos%20de%20la%20Colina%2C%20Neiva" target="_blank" rel="noopener" aria-label="Añadir al calendario" title="Añadir al calendario">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+  </a>
   <button class="dock-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Activar música">
     <svg class="ico-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>
     <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="6" width="3.6" height="12" rx="1.2"/><rect x="13.4" y="6" width="3.6" height="12" rx="1.2"/></svg>
@@ -773,8 +788,14 @@
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8l2.2 7.1L21.3 11l-7.1 2.2L12 20.3l-2.2-7.1L2.7 11l7.1-2.2z"/></svg>
         </div>
 
-        <p class="when"><strong>Sábado 12 de diciembre</strong> · 9:00 – 10:30 a. m.</p>
-        <p class="where">Conjunto Residencial Altos de la Colina · Neiva</p>
+        <p class="when">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+          <span><strong>Sábado 12 de diciembre</strong> · 9:00 – 10:30 a. m.</span>
+        </p>
+        <p class="where">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <span>Conjunto Residencial Altos de la Colina · Neiva</span>
+        </p>
 
         <div class="hero-cta">
           <a class="btn btn-gold" href="#rsvp">
@@ -784,16 +805,21 @@
           <a class="btn btn-glass" href="#lugar">Ver ubicación</a>
         </div>
 
-        <p class="countdown" id="countdown" aria-live="polite">Faltan <b>—</b> días</p>
+        <p class="countdown" id="countdown">Faltan <b>—</b> días</p>
       </div>
     </div>
-    <a class="scroll-cue" href="#invitacion" aria-label="Desliza para ver la invitación">Desliza<span></span></a>
+    <a class="scroll-cue" href="#invitacion" aria-label="Bajar a la invitación" title="Bajar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
   </header>
 
   <main>
     <section id="invitacion">
       <div class="wrap reveal">
-        <p class="kicker">La invitación</p>
+        <p class="kicker">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.3 7.1 7.4.1-6 4.3 2.3 7.1-6-4.4-6 4.4 2.3-7.1-6-4.3 7.4-.1z"/></svg>
+          La invitación
+        </p>
         <h2>Una mañana para compartir</h2>
         <p class="lead">
           Una mañana para compartir en familia y celebrar juntos la Navidad.
@@ -809,13 +835,22 @@
 
     <section id="lugar">
       <div class="wrap reveal">
-        <p class="kicker">El lugar</p>
+        <p class="kicker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          El lugar
+        </p>
         <h2>Cuándo y dónde</h2>
 
         <div class="place glass">
           <div class="place-info">
-            <p><strong>Sábado 12 de diciembre</strong>9:00 – 10:30 a. m.</p>
-            <p><strong>Altos de la Colina</strong>Conjunto Residencial · Neiva</p>
+            <p>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+              <span><strong>Sábado 12 de diciembre</strong>9:00 – 10:30 a. m.</span>
+            </p>
+            <p>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+              <span><strong>Altos de la Colina</strong>Conjunto Residencial · Neiva</span>
+            </p>
           </div>
 
           <div class="map-card">
@@ -840,7 +875,10 @@
     <section id="rsvp">
       <div class="wrap reveal">
         <div class="rsvp">
-          <p class="kicker">Confirma tu asistencia</p>
+          <p class="kicker">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.4 6-5.4s6 2.1 6 5.4"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6M18 20c0-2.6-1-4.4-2.6-5.2"/></svg>
+            Confirma tu asistencia
+          </p>
           <h2>¿Nos acompañas?</h2>
           <p class="rsvp-sub" id="helloLine">Déjanos tus datos para reservar tu lugar.</p>
           <p class="live-total" id="liveTotal" hidden></p>
@@ -888,9 +926,18 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.6-5-2-8-1v14c3-1 6-.6 8 1 2-1.6 5-2 8-1V5c-3-1-6-.6-8 1Z"/><path d="M12 6v14"/></svg>
         La Biblia Dice
       </p>
-      <p class="sig">Con cariño, La Biblia Dice</p>
+      <p class="lead-line">Te esperamos con cariño</p>
       <p>Compartir Navideño · Neiva · 12 de diciembre de 2026</p>
-      <p class="foot-credits">Música: «Jingle Bells Piano Version» de Bobby Cole · <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/" target="_blank" rel="noopener">CC BY-NC-ND 3.0</a></p>
+      <div class="foot-actions">
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Compartir%20Navide%C3%B1o%20%C2%B7%20La%20Biblia%20Dice&dates=20261212T140000Z/20261212T153000Z&details=Una%20ma%C3%B1ana%20para%20compartir%20en%20familia%20y%20celebrar%20la%20Navidad.&location=Conjunto%20Residencial%20Altos%20de%20la%20Colina%2C%20Neiva" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+          Añadir al calendario
+        </a>
+        <a href="https://maps.app.goo.gl/Pie4jhJ9uc52K3Z19" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          Ver ubicación
+        </a>
+      </div>
     </div>
   </footer>
 </div>
@@ -998,10 +1045,12 @@
     const d = Math.floor(diff / 86400000);
     const h = Math.floor(diff % 86400000 / 3600000);
     const m = Math.floor(diff % 3600000 / 60000);
+    const s = Math.floor(diff % 60000 / 1000);
+    const two = n => String(n).padStart(2, "0");
     cd.innerHTML = d > 0
-      ? "Faltan <b>" + d + "</b> " + (d === 1 ? "día" : "días") + " y <b>" + h + "</b> h"
-      : "Faltan <b>" + h + "</b> h y <b>" + m + "</b> min";
-    setTimeout(tickCountdown, 30000);
+      ? "Faltan <b>" + d + "</b> " + (d === 1 ? "día" : "días") + " <b>" + two(h) + "</b> h <b>" + two(m) + "</b> min <b>" + two(s) + "</b> s"
+      : "Faltan <b>" + h + "</b> h <b>" + two(m) + "</b> min <b>" + two(s) + "</b> s";
+    setTimeout(tickCountdown, 1000);
   }
   tickCountdown();
 
@@ -1314,8 +1363,8 @@
       successText.textContent =
         (data.updated ? "Actualizamos tu confirmación. " : "") +
         "Quedaste registrado con " + people + (people === 1 ? " persona" : " personas") +
-        ". Ya somos " + data.attendees + (data.attendees === 1 ? " persona" : " personas") + " de " + data.households +
-        (data.households === 1 ? " familia." : " familias.");
+        ". Ya somos " + data.attendees + (data.attendees === 1 ? " persona" : " personas") + " en " + data.households +
+        (data.households === 1 ? " confirmación." : " confirmaciones.");
       waFallback.href = url;
       setTimeout(() => { location.href = url; }, 2200);
     } catch (err) {
@@ -1341,7 +1390,7 @@
     }).then(r => r.ok ? r.json() : null).then(d => {
       if (d && d.attendees > 0) {
         liveTotal.textContent = "Ya confirmaron " + d.attendees + (d.attendees === 1 ? " persona" : " personas") +
-          " de " + d.households + (d.households === 1 ? " familia" : " familias");
+          " en " + d.households + (d.households === 1 ? " confirmación" : " confirmaciones");
         liveTotal.hidden = false;
       }
     }).catch(() => {});

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel privado · Compartir Navideño</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230E3B2E'/%3E%3Cpath d='M6 12h12M12 6v12' stroke='%23F3D9A4' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  @font-face{font-family:"Nunito";src:url("assets/fonts/Nunito-400.woff2") format("woff2");font-weight:200 900;font-display:swap}
+  @font-face{font-family:"Great Vibes";src:url("assets/fonts/GreatVibes-400.woff2") format("woff2");font-weight:400;font-display:swap}
+  :root{
+    --pine:#0E3B2E;--holly:#1C6B52;--cranberry:#B5122F;--gold:#D9A441;--gold-2:#F3D9A4;
+    --cream:#FFF6E5;--paper:#FFFDF8;--muted:#6B7A72;
+    --sans:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --script:"Great Vibes",Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;min-height:100vh;font-family:var(--sans);color:var(--pine);
+    background:
+      radial-gradient(1100px 600px at 10% -10%,#FFF9EC 0%,rgba(255,249,236,0) 60%),
+      radial-gradient(900px 600px at 100% 0%,#E7F3EC 0%,rgba(231,243,236,0) 55%),
+      var(--cream);
+  }
+  a{color:var(--holly)}
+  .wrap{width:min(1080px,100% - 2rem);margin:0 auto;padding:1.4rem 0 3rem}
+  header{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.4rem}
+  .brand{display:inline-flex;align-items:center;gap:.5rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;text-decoration:none;color:var(--pine)}
+  .brand svg{width:17px;height:17px;color:var(--cranberry)}
+  .brand small{display:block;font-size:.66rem;letter-spacing:.04em;text-transform:none;color:var(--muted);font-weight:600}
+  .ghost{
+    border:1px solid rgba(14,59,46,.18);background:rgba(255,255,255,.6);color:var(--pine);
+    font:800 .78rem var(--sans);padding:.55rem .95rem;border-radius:999px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:.4rem;
+  }
+  .ghost:hover{background:#fff}
+  .ghost svg{width:15px;height:15px}
+  .card{
+    background:rgba(255,253,248,.82);border:1px solid rgba(14,59,46,.1);
+    border-radius:22px;box-shadow:0 26px 50px -36px rgba(14,59,46,.55);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  }
+  /* login */
+  #login{max-width:430px;margin:8vh auto 0;padding:2rem 1.6rem;text-align:center}
+  #login .lock{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;margin:0 auto .8rem;background:linear-gradient(180deg,var(--gold-2),var(--gold));color:var(--pine)}
+  #login .lock svg{width:24px;height:24px}
+  h1{font-family:var(--script);font-weight:400;font-size:2.6rem;line-height:1;margin:0 0 .3rem}
+  #login p{margin:0 0 1.1rem;color:var(--muted);font-size:.9rem}
+  label{display:block;text-align:left;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--holly);margin-bottom:.35rem}
+  input[type=password],input[type=search]{
+    width:100%;padding:.85rem 1rem;border-radius:14px;border:1px solid rgba(14,59,46,.2);
+    background:#fff;font:600 1rem var(--sans);color:var(--pine);
+  }
+  input:focus{outline:2px solid rgba(217,164,65,.7);outline-offset:1px}
+  .primary{
+    width:100%;margin-top:1rem;padding:.9rem 1rem;border:0;border-radius:999px;cursor:pointer;
+    font:800 .92rem var(--sans);color:#3A2506;
+    background:linear-gradient(180deg,#F8DDA0,var(--gold) 64%,#C98F2E);
+    box-shadow:0 16px 30px -16px rgba(217,164,65,.9);
+  }
+  .primary:disabled{opacity:.6;cursor:progress}
+  .error{color:var(--cranberry);font-size:.82rem;font-weight:700;margin:.75rem 0 0;min-height:1.2em}
+  /* dashboard */
+  #dash[hidden],#login[hidden]{display:none}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-bottom:1rem}
+  .stat{padding:1rem 1.1rem}
+  .stat span{display:block;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:800}
+  .stat b{display:block;font-size:2rem;line-height:1.15;color:var(--pine);font-variant-numeric:tabular-nums}
+  .stat i{font-style:normal;font-size:.72rem;color:var(--muted)}
+  .toolbar{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap;margin-bottom:.8rem}
+  .toolbar .search{flex:1 1 220px;min-width:0}
+  .table-card{padding:.4rem;overflow:hidden}
+  .table-scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:560px}
+  th{
+    text-align:left;font-size:.63rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    padding:.7rem .8rem;border-bottom:1px solid rgba(14,59,46,.12);white-space:nowrap;
+  }
+  td{padding:.7rem .8rem;border-bottom:1px solid rgba(14,59,46,.07);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td.name{font-weight:800;color:var(--pine)}
+  td.num{font-variant-numeric:tabular-nums;font-weight:800;color:var(--cranberry);white-space:nowrap}
+  .chips{display:flex;flex-wrap:wrap;gap:.28rem}
+  .chip{background:rgba(28,107,82,.1);color:var(--holly);border-radius:999px;padding:.12rem .5rem;font-size:.75rem;font-weight:700}
+  .gone{color:var(--muted);font-style:italic;font-weight:600;font-size:.8rem}
+  .date{color:var(--muted);font-size:.78rem;white-space:nowrap}
+  .empty{padding:2.2rem 1rem;text-align:center;color:var(--muted)}
+  .empty b{display:block;color:var(--pine);margin-bottom:.2rem}
+  .empty[hidden]{display:none}
+  footer.note{text-align:center;color:var(--muted);font-size:.7rem;margin-top:1.2rem}
+  @media (max-width:640px){
+    .table-scroll{overflow:visible}
+    table{min-width:0}
+    thead{display:none}
+    tbody tr{display:block;padding:.55rem .4rem;border-bottom:1px solid rgba(14,59,46,.08)}
+    tbody tr:last-child{border-bottom:0}
+    td{display:flex;justify-content:space-between;align-items:center;gap:1rem;border:0;padding:.32rem .45rem}
+    td::before{content:attr(data-label);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800;flex:none}
+    td.name{font-size:1rem}
+    .chips{justify-content:flex-end}
+    .date{white-space:normal;text-align:right}
+    .stats{grid-template-columns:repeat(3,1fr)}
+    .stat{padding:.8rem .65rem}
+    .stat b{font-size:1.55rem}
+    .stat i{display:none}
+    .stat span{font-size:.55rem;letter-spacing:.08em}
+    .toolbar .search{flex:1 1 100%}
+    .toolbar .ghost{flex:1;justify-content:center}
+  }
+  @media (max-width:430px){
+    .stat span{font-size:.5rem;letter-spacing:.05em}
+    #login{margin-top:2vh}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.6-5-2-8-1v14c3-1 6-.6 8 1 2-1.6 5-2 8-1V5c-3-1-6-.6-8 1Z"/><path d="M12 6v14"/></svg>
+      <span>La Biblia Dice<small>Panel de confirmaciones</small></span>
+    </a>
+    <button class="ghost" id="logout" type="button" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 17l5-5-5-5M20 12H9M12 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6"/></svg>
+      Salir
+    </button>
+  </header>
+
+  <section class="card" id="login">
+    <div class="lock" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+    </div>
+    <h1>Panel privado</h1>
+    <p>Escribe la clave para ver las confirmaciones.</p>
+    <form id="loginForm" novalidate>
+      <label for="key">Clave</label>
+      <input id="key" type="password" autocomplete="current-password" placeholder="navidad-xxxx-xxxx-xxxx" required>
+      <button class="primary" id="enter" type="submit">Entrar</button>
+      <p class="error" id="loginError" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="dash" hidden>
+    <div class="stats">
+      <div class="stat card"><span>Confirmaciones</span><b id="sFamilies">0</b><i>grupos que respondieron</i></div>
+      <div class="stat card"><span>Personas</span><b id="sPeople">0</b><i>en total</i></div>
+      <div class="stat card"><span>Invitados</span><b id="sGuests">0</b><i>además del titular</i></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search"><input id="search" type="search" placeholder="Buscar por nombre o invitado" aria-label="Buscar"></div>
+      <button class="ghost" id="refresh" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+        Actualizar
+      </button>
+      <button class="ghost" id="csv" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+        CSV
+      </button>
+    </div>
+
+    <div class="card table-card">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Nombre</th><th>Invitados</th><th>Personas</th><th>Actualizado</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="empty" hidden><b id="emptyTitle"></b><span id="emptyHint"></span></p>
+    </div>
+    <p class="error" id="dashError" role="alert"></p>
+    <footer class="note">Un registro por confirmación. Si alguien confirma dos veces con el mismo nombre, se actualiza.</footer>
+  </section>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const SB = "https://djzowhplieqrqrpqookd.supabase.co";
+  const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRqem93aHBsaWVxcnFycHFvb2tkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2ODI4OTcsImV4cCI6MjExMjI1ODg5N30.dWBdGcrOrq1xZfr3SNMCFLNBGlvWgepQOsh7zWN3sDw";
+  const STORE = "rsvpPanelKey";
+
+  const $ = id => document.getElementById(id);
+  const login = $("login"), dash = $("dash"), keyInput = $("key");
+  const loginError = $("loginError"), dashError = $("dashError");
+  const rowsEl = $("rows"), emptyEl = $("empty"), searchEl = $("search");
+
+  let data = { households: 0, attendees: 0, rows: [] };
+
+  async function load(key) {
+    const res = await fetch(SB + "/rest/v1/rpc/admin_rsvp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY },
+      body: JSON.stringify({ p_key: key })
+    });
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      throw new Error(body.message || "No se pudo cargar");
+    }
+    return res.json();
+  }
+
+  function showLogin(message) {
+    dash.hidden = true;
+    login.hidden = false;
+    $("logout").hidden = true;
+    keyInput.focus();
+    loginError.textContent = message || "";
+  }
+
+  function showDash() {
+    login.hidden = true;
+    dash.hidden = false;
+    $("logout").hidden = false;
+  }
+
+  function dateText(s) {
+    const d = new Date(s);
+    return d.toLocaleString("es-CO", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+  }
+
+  function render() {
+    const q = searchEl.value.trim().toLowerCase();
+    const rows = data.rows.filter(r =>
+      !q || r.name.toLowerCase().includes(q) || (r.guests || []).some(g => g.toLowerCase().includes(q))
+    );
+
+    $("sFamilies").textContent = data.households;
+    $("sPeople").textContent = data.attendees;
+    $("sGuests").textContent = Math.max(0, data.attendees - data.households);
+
+    rowsEl.textContent = "";
+    for (const r of rows) {
+      const tr = document.createElement("tr");
+
+      const name = document.createElement("td");
+      name.className = "name";
+      name.dataset.label = "Nombre";
+      name.textContent = r.name;
+
+      const guests = document.createElement("td");
+      guests.dataset.label = "Invitados";
+      const list = Array.isArray(r.guests) ? r.guests : [];
+      if (list.length) {
+        const box = document.createElement("div");
+        box.className = "chips";
+        for (const g of list) {
+          const chip = document.createElement("span");
+          chip.className = "chip";
+          chip.textContent = g;
+          box.append(chip);
+        }
+        guests.append(box);
+      } else {
+        const span = document.createElement("span");
+        span.className = "gone";
+        span.textContent = "Sin invitados";
+        guests.append(span);
+      }
+
+      const num = document.createElement("td");
+      num.className = "num";
+      num.dataset.label = "Personas";
+      num.textContent = r.party_size;
+
+      const date = document.createElement("td");
+      date.className = "date";
+      date.dataset.label = "Actualizado";
+      date.textContent = dateText(r.updated_at);
+
+      tr.append(name, guests, num, date);
+      rowsEl.append(tr);
+    }
+
+    emptyEl.hidden = rows.length > 0;
+    $("emptyTitle").textContent = data.rows.length
+      ? "Sin resultados para esa búsqueda"
+      : "Sin confirmaciones todavía";
+    $("emptyHint").textContent = data.rows.length
+      ? "Prueba con otro nombre."
+      : "Cuando alguien confirme, aparecerá aquí.";
+  }
+
+  function csv() {
+    const esc = v => '"' + String(v).replace(/"/g, '""') + '"';
+    const lines = [["Nombre", "Invitados", "Personas", "Actualizado"].map(esc).join(";")];
+    for (const r of data.rows) {
+      lines.push([
+        r.name,
+        (r.guests || []).join(", "),
+        r.party_size,
+        new Date(r.updated_at).toLocaleString("es-CO")
+      ].map(esc).join(";"));
+    }
+    const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "confirmaciones-navidad.csv";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+
+  async function refresh() {
+    const key = localStorage.getItem(STORE);
+    if (!key) return showLogin();
+    dashError.textContent = "";
+    $("refresh").disabled = true;
+    try {
+      data = await load(key);
+      showDash();
+      render();
+    } catch (err) {
+      if (/clave/i.test(err.message)) {
+        localStorage.removeItem(STORE);
+        showLogin("Clave incorrecta.");
+      } else {
+        dashError.textContent = "No se pudo actualizar. Revisa tu conexión.";
+      }
+    } finally {
+      $("refresh").disabled = false;
+    }
+  }
+
+  $("loginForm").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const key = keyInput.value.trim();
+    if (!key) { loginError.textContent = "Escribe la clave."; return; }
+    $("enter").disabled = true;
+    loginError.textContent = "";
+    try {
+      data = await load(key);
+      localStorage.setItem(STORE, key);
+      keyInput.value = "";
+      showDash();
+      render();
+    } catch (err) {
+      loginError.textContent = /clave/i.test(err.message) ? "Clave incorrecta." : "No se pudo conectar. Intenta de nuevo.";
+    } finally {
+      $("enter").disabled = false;
+    }
+  });
+
+  $("logout").addEventListener("click", () => {
+    localStorage.removeItem(STORE);
+    data = { households: 0, attendees: 0, rows: [] };
+    searchEl.value = "";
+    showLogin();
+  });
+  $("refresh").addEventListener("click", refresh);
+  $("csv").addEventListener("click", csv);
+  searchEl.addEventListener("input", render);
+
+  if (localStorage.getItem(STORE)) refresh();
+  else showLogin();
+})();
+</script>
+</body>
+</html>

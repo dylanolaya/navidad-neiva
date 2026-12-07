@@ -2,13 +2,7 @@
 
 ## Música
 
-- **Obra:** «Jingle Bells Piano Version»
-- **Autor:** Bobby Cole
-- **Fuente:** https://archive.org/details/jamendo-620396
-- **Licencia:** Creative Commons Atribución-NoComercial-SinDerivadas 3.0 (CC BY-NC-ND 3.0)
-- **Licencia completa:** https://creativecommons.org/licenses/by-nc-nd/3.0/
-
-Se usa sin modificaciones, en bucle, como música de fondo de una invitación privada y sin fines comerciales.
+Pista instrumental original generada para esta invitación a partir de la melodía tradicional de *Jingle Bells* (1857, dominio público). No usa samples ni grabaciones de terceros, así que **no requiere atribución**.
 
 ## Tipografías
 

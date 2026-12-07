@@ -37,15 +37,15 @@
 
 ## Confirmaciones
 
-- Una fila por familia; `party_size = 1 + invitados`.
+- Una fila por envío (titular + invitados); `party_size = 1 + invitados`. Se llaman "confirmaciones", no "familias": no sabemos si vienen en familia.
 - Nombre normalizado (sin tildes, minúsculas) como clave única: reenviar actualiza.
-- RPC `confirm_rsvp` inserta/actualiza y devuelve familias y asistentes.
+- RPC `confirm_rsvp` inserta/actualiza y devuelve confirmaciones y asistentes.
 - RPC `get_totals` muestra el contador sin exponer nombres.
 - La tabla no es accesible directamente desde la página; RLS activo y solo `anon`.
 - Respaldo: si falla el guardado, el botón de WhatsApp queda disponible.
+- `panel.html` lista nombres y totales con clave propia (RPC `admin_rsvp`, hash en `app_secrets`) y exporta CSV.
 
 ## Pendiente
 
-1. Crear el proyecto en Supabase, ejecutar `supabase.sql` y pegar URL + anon key.
-2. Autenticar GitHub y publicar en Pages.
-3. Probar una confirmación real y revisar totales en Table Editor.
+1. Probar el panel privado en producción.
+2. Opcional: regenerar `og-image.png` si cambia el diseño.

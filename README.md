@@ -21,7 +21,7 @@ enlaces.md            Enlaces de mapa, calendario, compartir y RSVP
 
 ## Confirmaciones con Supabase
 
-**Ya está conectado** al proyecto `navidad-neiva` (ref `djzowhplieqrqrpqookd`, región São Paulo): el SQL de `supabase.sql` está ejecutado y la `anon key` va en `index.html`. Cada confirmación guarda una fila por familia, actualiza si repites el nombre y devuelve el total.
+**Ya está conectado** al proyecto `navidad-neiva` (ref `djzowhplieqrqrpqookd`, región São Paulo): el SQL de `supabase.sql` está ejecutado y la `anon key` va en `index.html`. Cada confirmación guarda una fila por envío (titular + invitados), actualiza si repites el nombre y devuelve el total.
 
 Si necesitas recrearlo desde cero:
 
@@ -37,7 +37,16 @@ Si necesitas recrearlo desde cero:
 
 Con las claves vacías la página no guarda: solo abre WhatsApp.
 
-**Para revisar:** en Supabase, **Table Editor → rsvps** muestra una fila por familia con `name`, `guests`, `party_size` y fechas. La vista `resumen_asistencia` da familias y asistentes; desde el panel puedes exportar a CSV.
+**Para revisar:** entra al [panel privado](https://dylanolaya.github.io/navidad-neiva/panel.html) con la clave de abajo. También puedes ver **Table Editor → rsvps**: una fila por confirmación con `name`, `guests`, `party_size` y fechas. La vista `resumen_asistencia` da confirmaciones y asistentes; el panel exporta a CSV.
+
+### Panel privado
+
+- URL: `https://dylanolaya.github.io/navidad-neiva/panel.html`
+- Clave: `navidad-tzpb-5t7k-zbdw` (cópiala en `panel-clave.txt`; no está en el repo)
+- Muestra totales, la lista con invitados y un botón **CSV**. La clave se guarda como hash SHA-256 en la tabla `app_secrets`, no en el HTML.
+- Para cambiar la clave: en **SQL Editor** ejecuta
+  `update public.app_secrets set value = encode(digest('NUEVA-CLAVE', 'sha256'), 'hex') where name = 'admin_key';`
+- El panel no está enlazado desde la invitación y `robots.txt` lo excluye, pero **la protección real es la clave**: quien tenga la URL sin clave solo ve el formulario de acceso.
 
 Seguridad: la tabla tiene RLS y no acepta lectura directa (responde 401). La página solo ejecuta `confirm_rsvp` y `get_totals`. Nunca uses la `service_role` en el navegador.
 
