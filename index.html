@@ -911,8 +911,8 @@
   const $ = id => document.getElementById(id);
 
   /* Supabase: pega aquí tu URL y tu anon public key. */
-  const SUPABASE_URL = "";
-  const SUPABASE_ANON_KEY = "";
+  const SUPABASE_URL = "https://djzowhplieqrqrpqookd.supabase.co";
+  const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRqem93aHBsaWVxcnFycHFvb2tkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2ODI4OTcsImV4cCI6MjExMjI1ODg5N30.dWBdGcrOrq1xZfr3SNMCFLNBGlvWgepQOsh7zWN3sDw";
   const SB = SUPABASE_URL.replace(/\/+$/, "");
   const SAVE_ENABLED = /^https:\/\/.+\.supabase\.co$/.test(SB) && SUPABASE_ANON_KEY.length > 40;
 
