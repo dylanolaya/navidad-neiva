@@ -21,23 +21,25 @@ enlaces.md            Enlaces de mapa, calendario, compartir y RSVP
 
 ## Confirmaciones con Supabase
 
-La página guarda una fila por familia y evita duplicados por nombre. Mientras no haya credenciales, el botón abre WhatsApp directamente.
+**Ya está conectado** al proyecto `navidad-neiva` (ref `djzowhplieqrqrpqookd`, región São Paulo): el SQL de `supabase.sql` está ejecutado y la `anon key` va en `index.html`. Cada confirmación guarda una fila por familia, actualiza si repites el nombre y devuelve el total.
+
+Si necesitas recrearlo desde cero:
 
 1. Crea un proyecto en [supabase.com](https://supabase.com) (plan gratis, región São Paulo).
 2. Abre **SQL Editor**, pega todo `supabase.sql` y ejecútalo.
 3. En **Project Settings → API** copia el **Project URL** y la **anon public key**.
-4. Pégalos en `index.html`, dentro del `<script>`:
+4. Pégalos en `index.html`:
 
    ```js
    const SUPABASE_URL = "https://TU-PROYECTO.supabase.co";
    const SUPABASE_ANON_KEY = "TU-ANON-KEY";
    ```
 
-5. Listo: cada confirmación actualiza su fila, guarda invitados y devuelve el total.
+Con las claves vacías la página no guarda: solo abre WhatsApp.
 
 **Para revisar:** en Supabase, **Table Editor → rsvps** muestra una fila por familia con `name`, `guests`, `party_size` y fechas. La vista `resumen_asistencia` da familias y asistentes; desde el panel puedes exportar a CSV.
 
-Seguridad: la tabla tiene RLS y no acepta acceso directo. La página solo ejecuta `confirm_rsvp` y `get_totals`. Nunca uses la `service_role` en el navegador.
+Seguridad: la tabla tiene RLS y no acepta lectura directa (responde 401). La página solo ejecuta `confirm_rsvp` y `get_totals`. Nunca uses la `service_role` en el navegador.
 
 ## Editar
 
@@ -49,10 +51,11 @@ Seguridad: la tabla tiene RLS y no acepta acceso directo. La página solo ejecut
 
 ## Publicar en GitHub Pages
 
-1. Sube estos archivos a un repositorio público llamado `navidad-neiva`.
-2. **Settings → Pages → Deploy from a branch → main / (root) → Save**.
-3. Queda en `https://TU-USUARIO.github.io/navidad-neiva/`.
-4. Mantén `og:image` con la URL absoluta de `og-image.png`.
+Ya publicado desde `main` (raíz) en **https://dylanolaya.github.io/navidad-neiva/**.
+
+1. Para actualizar: `git push` a `main`; Pages reconstruye solo (1–3 min).
+2. Si cambias el diseño, regenera `og-image.png` a 1200×630 y mantén `og:image` con la URL absoluta.
+3. Revisa el estado del despliegue con `gh api repos/dylanolaya/navidad-neiva/pages/builds/latest`.
 
 ## Notas
 
