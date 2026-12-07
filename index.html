@@ -1313,7 +1313,7 @@
       successText.textContent =
         (data.updated ? "Actualizamos tu confirmación. " : "") +
         "Quedaste registrado con " + people + (people === 1 ? " persona" : " personas") +
-        ". Ya somos " + data.attendees + " personas de " + data.households +
+        ". Ya somos " + data.attendees + (data.attendees === 1 ? " persona" : " personas") + " de " + data.households +
         (data.households === 1 ? " familia." : " familias.");
       waFallback.href = url;
       setTimeout(() => { location.href = url; }, 2200);
@@ -1339,7 +1339,8 @@
       body: "{}"
     }).then(r => r.ok ? r.json() : null).then(d => {
       if (d && d.attendees > 0) {
-        liveTotal.textContent = "Ya confirmaron " + d.attendees + " personas de " + d.households + " familias";
+        liveTotal.textContent = "Ya confirmaron " + d.attendees + (d.attendees === 1 ? " persona" : " personas") +
+          " de " + d.households + (d.households === 1 ? " familia" : " familias");
         liveTotal.hidden = false;
       }
     }).catch(() => {});
