@@ -342,8 +342,11 @@
   }
   .rsvp fieldset{border:0;padding:0;margin:1.1rem 0 0;min-width:0}
   .hint{margin:.15rem 0 .55rem;font-size:.78rem;color:rgba(255,246,229,.65)}
-  .guest-row{display:flex;gap:.5rem;margin-top:.5rem;animation:rowIn .28s ease}
-  @keyframes rowIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .guest-row{
+    display:flex;gap:.5rem;margin-top:.5rem;scroll-margin-block:7rem;
+    animation:rowIn .34s cubic-bezier(.2,.9,.25,1) both;
+  }
+  @keyframes rowIn{from{opacity:0;transform:translateY(-10px) scale(.985)}to{opacity:1;transform:none}}
   .guest-row input{flex:1;min-width:0}
   .row-del{
     width:44px;height:44px;flex:none;align-self:center;border-radius:50%;
@@ -566,6 +569,27 @@
     .dock{right:.75rem}
     .rsvp{padding:1.5rem 1.1rem}
     .place{padding:.8rem}
+
+    /* Móvil: menos efectos costosos y transiciones más cortas.
+       El desenfoque grande y los filtros animados son lo que más
+       traba el scroll en Android. */
+    .glass,
+    .hero-panel,
+    .map-card,
+    .dock,
+    .scroll-cue{
+      backdrop-filter:blur(9px) saturate(1.15);
+      -webkit-backdrop-filter:blur(9px) saturate(1.15);
+    }
+    .cloud{filter:blur(3px)}
+    .scene,.santa-wrap{will-change:auto}
+    .intro::after{animation:none}
+    /* El desenfoque de entrada repinta toda la página: en móvil se quita. */
+    .page{filter:none;transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1)}
+    .reveal{transform:translateY(16px);transition-duration:.55s}
+    .reveal.in{transform:none}
+    .santa{animation-duration:7s}
+    .santa-arm{animation-duration:3.4s}
   }
 
   @media (max-width:370px){
@@ -1008,7 +1032,10 @@
       }));
     }
 
+    let visible = true;
+
     function draw() {
+      if (!visible || document.hidden) { raf = null; return; }
       ctx.clearRect(0, 0, w, h);
       for (const f of flakes) {
         f.p += f.s;
@@ -1025,13 +1052,27 @@
       raf = requestAnimationFrame(draw);
     }
 
+    function start() {
+      if (raf === null && visible && !document.hidden) raf = requestAnimationFrame(draw);
+    }
+
     size();
-    draw();
+    start();
     addEventListener("resize", size);
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) cancelAnimationFrame(raf);
-      else { cancelAnimationFrame(raf); draw(); }
+      if (document.hidden) { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+      else start();
     });
+    // La nieve solo corre mientras el héroe se ve: fuera de pantalla
+    // seguía dibujando y trababa el scroll en celular.
+    const hero = document.querySelector(".hero");
+    if (hero && "IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => {
+        visible = e.isIntersecting;
+        if (visible) start();
+        else if (raf) { cancelAnimationFrame(raf); raf = null; }
+      }).observe(hero);
+    }
   }
 
   /* ---------- Cuenta regresiva ---------- */
@@ -1212,6 +1253,24 @@
 
   function guestInputs() { return [...rows.querySelectorAll("input")]; }
 
+  // Al agregar un invitado el teclado tapa el campo. Lo subimos a un tercio
+  // de la parte visible; visualViewport avisa cuando Android abre el teclado.
+  function bringIntoView(el) {
+    const go = () => {
+      if (document.activeElement !== el) return;
+      const vh = (window.visualViewport && visualViewport.height) || innerHeight;
+      const r = el.getBoundingClientRect();
+      if (r.top > 72 && r.bottom < vh * 0.66) return; // ya se ve cómodo
+      const top = Math.max(0, r.top + scrollY - vh * 0.32);
+      scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+    };
+    setTimeout(go, 90);
+    const vv = window.visualViewport;
+    if (!vv) return;
+    vv.addEventListener("resize", go);
+    setTimeout(() => vv.removeEventListener("resize", go), 1500);
+  }
+
   function updateTotal(animate) {
     const n = guestInputs().filter(i => i.value.trim()).length;
     const people = n + 1;
@@ -1253,12 +1312,14 @@
       }
     });
     del.addEventListener("click", () => {
-      if (rows.children.length === 1) { input.value = ""; updateTotal(true); input.focus(); return; }
+      if (rows.children.length === 1) { input.value = ""; updateTotal(true); input.focus({ preventScroll: true }); bringIntoView(input); return; }
       row.remove();
       updateTotal(true);
     });
     updateTotal(true);
-    if (focus) setTimeout(() => input.focus({ preventScroll: true }), 0);
+    if (focus) {
+      setTimeout(() => { input.focus({ preventScroll: true }); bringIntoView(input); }, 0);
+    }
     return input;
   }
 
@@ -1268,7 +1329,7 @@
     if (e.key === "Enter") {
       e.preventDefault();
       const first = guestInputs()[0];
-      if (first) first.focus({ preventScroll: true });
+      if (first) { first.focus({ preventScroll: true }); bringIntoView(first); }
     }
   });
 
