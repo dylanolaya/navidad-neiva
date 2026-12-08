@@ -108,39 +108,17 @@ from public.rsvps;
 revoke all on public.resumen_asistencia from anon, authenticated;
 
 -- ---------------------------------------------------------------
--- Panel privado (panel.html)
--- La clave se guarda como hash; nunca viaja en el HTML ni en el repo.
+-- Panel de confirmaciones (panel.html)
+-- Sin clave a propósito: cualquiera con el enlace ve la lista.
+-- No está enlazado desde la invitación y robots.txt lo excluye.
 -- ---------------------------------------------------------------
-create extension if not exists pgcrypto with schema extensions;
-
-create table if not exists public.app_secrets (
-  name text primary key,
-  value text not null
-);
-alter table public.app_secrets enable row level security;
-revoke all on table public.app_secrets from anon, authenticated;
-
--- Lista de confirmaciones, solo con la clave correcta.
-create or replace function public.admin_rsvp(p_key text)
+create or replace function public.list_rsvps()
 returns jsonb
-language plpgsql
+language sql
 security definer
-set search_path = public, extensions
+set search_path = public
 as $$
-declare
-  v_ok boolean;
-begin
-  select exists (
-    select 1 from public.app_secrets
-    where name = 'admin_key'
-      and value = encode(digest(coalesce(p_key, ''), 'sha256'), 'hex')
-  ) into v_ok;
-
-  if not v_ok then
-    raise exception 'Clave incorrecta' using errcode = '28000';
-  end if;
-
-  return jsonb_build_object(
+  select jsonb_build_object(
     'households', (select count(*) from public.rsvps),
     'attendees', (select coalesce(sum(party_size), 0) from public.rsvps),
     'rows', (
@@ -154,8 +132,11 @@ begin
       from public.rsvps
     )
   );
-end;
 $$;
 
-revoke all on function public.admin_rsvp(text) from public;
-grant execute on function public.admin_rsvp(text) to anon;
+revoke all on function public.list_rsvps() from public;
+grant execute on function public.list_rsvps() to anon;
+
+-- Limpieza de la versión con clave.
+drop function if exists public.admin_rsvp(text);
+drop table if exists public.app_secrets;

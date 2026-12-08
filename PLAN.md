@@ -43,7 +43,7 @@
 - RPC `get_totals` muestra el contador sin exponer nombres.
 - La tabla no es accesible directamente desde la página; RLS activo y solo `anon`.
 - Respaldo: si falla el guardado, el botón de WhatsApp queda disponible.
-- `panel.html` lista nombres y totales con clave propia (RPC `admin_rsvp`, hash en `app_secrets`) y exporta CSV.
+- `panel.html` lista nombres y totales (RPC `list_rsvps`, sin clave: es para la iglesia) y exporta CSV.
 
 ## Pendiente
 

@@ -37,16 +37,14 @@ Si necesitas recrearlo desde cero:
 
 Con las claves vacías la página no guarda: solo abre WhatsApp.
 
-**Para revisar:** entra al [panel privado](https://dylanolaya.github.io/navidad-neiva/panel.html) con la clave de abajo. También puedes ver **Table Editor → rsvps**: una fila por confirmación con `name`, `guests`, `party_size` y fechas. La vista `resumen_asistencia` da confirmaciones y asistentes; el panel exporta a CSV.
+**Para revisar:** entra al [panel de confirmaciones](https://dylanolaya.github.io/navidad-neiva/panel.html) (sin clave; es para uso de la iglesia). También puedes ver **Table Editor → rsvps**: una fila por confirmación con `name`, `guests`, `party_size` y fechas. La vista `resumen_asistencia` da confirmaciones y asistentes; el panel exporta a CSV.
 
-### Panel privado
+### Panel de confirmaciones
 
 - URL: `https://dylanolaya.github.io/navidad-neiva/panel.html`
-- Clave: `navidad-tzpb-5t7k-zbdw` (cópiala en `panel-clave.txt`; no está en el repo)
-- Muestra totales, la lista con invitados y un botón **CSV**. La clave se guarda como hash SHA-256 en la tabla `app_secrets`, no en el HTML.
-- Para cambiar la clave: en **SQL Editor** ejecuta
-  `update public.app_secrets set value = encode(digest('NUEVA-CLAVE', 'sha256'), 'hex') where name = 'admin_key';`
-- El panel no está enlazado desde la invitación y `robots.txt` lo excluye, pero **la protección real es la clave**: quien tenga la URL sin clave solo ve el formulario de acceso.
+- Muestra totales (confirmaciones, personas, invitados), la lista con invitados, buscador, y un botón **CSV**.
+- Lee los datos con la RPC `list_rsvps`, que solo devuelve los campos necesarios; la tabla sigue sin lectura directa desde el navegador (responde 401).
+- No está enlazado desde la invitación, tiene `noindex` y `robots.txt` lo excluye, pero **quien tenga el enlace puede ver la lista**. Si más adelante quieres cerrarlo, se puede volver a poner clave.
 
 Seguridad: la tabla tiene RLS y no acepta lectura directa (responde 401). La página solo ejecuta `confirm_rsvp` y `get_totals`. Nunca uses la `service_role` en el navegador.
 

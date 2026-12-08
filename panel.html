@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Panel privado · Compartir Navideño</title>
+<title>Confirmaciones · Compartir Navideño</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230E3B2E'/%3E%3Cpath d='M6 12h12M12 6v12' stroke='%23F3D9A4' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   @font-face{font-family:"Nunito";src:url("assets/fonts/Nunito-400.woff2") format("woff2");font-weight:200 900;font-display:swap}
@@ -35,34 +35,13 @@
     display:inline-flex;align-items:center;gap:.4rem;
   }
   .ghost:hover{background:#fff}
+  .ghost:disabled{opacity:.55;cursor:progress}
   .ghost svg{width:15px;height:15px}
   .card{
     background:rgba(255,253,248,.82);border:1px solid rgba(14,59,46,.1);
     border-radius:22px;box-shadow:0 26px 50px -36px rgba(14,59,46,.55);
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   }
-  /* login */
-  #login{max-width:430px;margin:8vh auto 0;padding:2rem 1.6rem;text-align:center}
-  #login .lock{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;margin:0 auto .8rem;background:linear-gradient(180deg,var(--gold-2),var(--gold));color:var(--pine)}
-  #login .lock svg{width:24px;height:24px}
-  h1{font-family:var(--script);font-weight:400;font-size:2.6rem;line-height:1;margin:0 0 .3rem}
-  #login p{margin:0 0 1.1rem;color:var(--muted);font-size:.9rem}
-  label{display:block;text-align:left;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--holly);margin-bottom:.35rem}
-  input[type=password],input[type=search]{
-    width:100%;padding:.85rem 1rem;border-radius:14px;border:1px solid rgba(14,59,46,.2);
-    background:#fff;font:600 1rem var(--sans);color:var(--pine);
-  }
-  input:focus{outline:2px solid rgba(217,164,65,.7);outline-offset:1px}
-  .primary{
-    width:100%;margin-top:1rem;padding:.9rem 1rem;border:0;border-radius:999px;cursor:pointer;
-    font:800 .92rem var(--sans);color:#3A2506;
-    background:linear-gradient(180deg,#F8DDA0,var(--gold) 64%,#C98F2E);
-    box-shadow:0 16px 30px -16px rgba(217,164,65,.9);
-  }
-  .primary:disabled{opacity:.6;cursor:progress}
-  .error{color:var(--cranberry);font-size:.82rem;font-weight:700;margin:.75rem 0 0;min-height:1.2em}
-  /* dashboard */
-  #dash[hidden],#login[hidden]{display:none}
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-bottom:1rem}
   .stat{padding:1rem 1.1rem}
   .stat span{display:block;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:800}
@@ -70,6 +49,11 @@
   .stat i{font-style:normal;font-size:.72rem;color:var(--muted)}
   .toolbar{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap;margin-bottom:.8rem}
   .toolbar .search{flex:1 1 220px;min-width:0}
+  input[type=search]{
+    width:100%;padding:.8rem 1rem;border-radius:14px;border:1px solid rgba(14,59,46,.2);
+    background:#fff;font:600 .95rem var(--sans);color:var(--pine);
+  }
+  input:focus{outline:2px solid rgba(217,164,65,.7);outline-offset:1px}
   .table-card{padding:.4rem;overflow:hidden}
   .table-scroll{overflow-x:auto}
   table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:560px}
@@ -88,6 +72,7 @@
   .empty{padding:2.2rem 1rem;text-align:center;color:var(--muted)}
   .empty b{display:block;color:var(--pine);margin-bottom:.2rem}
   .empty[hidden]{display:none}
+  .error{color:var(--cranberry);font-size:.82rem;font-weight:700;margin:.75rem 0 0;min-height:1.2em}
   footer.note{text-align:center;color:var(--muted);font-size:.7rem;margin-top:1.2rem}
   @media (max-width:640px){
     .table-scroll{overflow:visible}
@@ -110,7 +95,6 @@
   }
   @media (max-width:430px){
     .stat span{font-size:.5rem;letter-spacing:.05em}
-    #login{margin-top:2vh}
   }
 </style>
 </head>
@@ -119,31 +103,14 @@
   <header>
     <a class="brand" href="./">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.6-5-2-8-1v14c3-1 6-.6 8 1 2-1.6 5-2 8-1V5c-3-1-6-.6-8 1Z"/><path d="M12 6v14"/></svg>
-      <span>La Biblia Dice<small>Panel de confirmaciones</small></span>
+      <span>La Biblia Dice<small>Confirmaciones</small></span>
     </a>
-    <button class="ghost" id="logout" type="button" hidden>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 17l5-5-5-5M20 12H9M12 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6"/></svg>
-      Salir
-    </button>
+    <a class="ghost" href="./">Ver invitación</a>
   </header>
 
-  <section class="card" id="login">
-    <div class="lock" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-    </div>
-    <h1>Panel privado</h1>
-    <p>Escribe la clave para ver las confirmaciones.</p>
-    <form id="loginForm" novalidate>
-      <label for="key">Clave</label>
-      <input id="key" type="password" autocomplete="current-password" placeholder="navidad-xxxx-xxxx-xxxx" required>
-      <button class="primary" id="enter" type="submit">Entrar</button>
-      <p class="error" id="loginError" role="alert"></p>
-    </form>
-  </section>
-
-  <section id="dash" hidden>
+  <section id="dash">
     <div class="stats">
-      <div class="stat card"><span>Confirmaciones</span><b id="sFamilies">0</b><i>grupos que respondieron</i></div>
+      <div class="stat card"><span>Confirmaciones</span><b id="sHouseholds">0</b><i>grupos que respondieron</i></div>
       <div class="stat card"><span>Personas</span><b id="sPeople">0</b><i>en total</i></div>
       <div class="stat card"><span>Invitados</span><b id="sGuests">0</b><i>además del titular</i></div>
     </div>
@@ -169,7 +136,7 @@
           <tbody id="rows"></tbody>
         </table>
       </div>
-      <p class="empty" id="empty" hidden><b id="emptyTitle"></b><span id="emptyHint"></span></p>
+      <p class="empty" id="empty"><b id="emptyTitle">Cargando…</b><span id="emptyHint">Un momento.</span></p>
     </div>
     <p class="error" id="dashError" role="alert"></p>
     <footer class="note">Un registro por confirmación. Si alguien confirma dos veces con el mismo nombre, se actualiza.</footer>
@@ -182,40 +149,20 @@
 
   const SB = "https://djzowhplieqrqrpqookd.supabase.co";
   const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRqem93aHBsaWVxcnFycHFvb2tkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2ODI4OTcsImV4cCI6MjExMjI1ODg5N30.dWBdGcrOrq1xZfr3SNMCFLNBGlvWgepQOsh7zWN3sDw";
-  const STORE = "rsvpPanelKey";
 
   const $ = id => document.getElementById(id);
-  const login = $("login"), dash = $("dash"), keyInput = $("key");
-  const loginError = $("loginError"), dashError = $("dashError");
   const rowsEl = $("rows"), emptyEl = $("empty"), searchEl = $("search");
 
   let data = { households: 0, attendees: 0, rows: [] };
 
-  async function load(key) {
-    const res = await fetch(SB + "/rest/v1/rpc/admin_rsvp", {
+  async function load() {
+    const res = await fetch(SB + "/rest/v1/rpc/list_rsvps", {
       method: "POST",
       headers: { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY },
-      body: JSON.stringify({ p_key: key })
+      body: "{}"
     });
-    if (!res.ok) {
-      const body = await res.json().catch(() => ({}));
-      throw new Error(body.message || "No se pudo cargar");
-    }
+    if (!res.ok) throw new Error("No se pudo cargar");
     return res.json();
-  }
-
-  function showLogin(message) {
-    dash.hidden = true;
-    login.hidden = false;
-    $("logout").hidden = true;
-    keyInput.focus();
-    loginError.textContent = message || "";
-  }
-
-  function showDash() {
-    login.hidden = true;
-    dash.hidden = false;
-    $("logout").hidden = false;
   }
 
   function dateText(s) {
@@ -223,13 +170,16 @@
     return d.toLocaleString("es-CO", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
   }
 
+  // Buscar "sofia" también encuentra "Sofía".
+  const plain = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
   function render() {
-    const q = searchEl.value.trim().toLowerCase();
+    const q = plain(searchEl.value.trim());
     const rows = data.rows.filter(r =>
-      !q || r.name.toLowerCase().includes(q) || (r.guests || []).some(g => g.toLowerCase().includes(q))
+      !q || plain(r.name).includes(q) || (r.guests || []).some(g => plain(g).includes(q))
     );
 
-    $("sFamilies").textContent = data.households;
+    $("sHouseholds").textContent = data.households;
     $("sPeople").textContent = data.attendees;
     $("sGuests").textContent = Math.max(0, data.attendees - data.households);
 
@@ -305,57 +255,25 @@
   }
 
   async function refresh() {
-    const key = localStorage.getItem(STORE);
-    if (!key) return showLogin();
-    dashError.textContent = "";
+    $("dashError").textContent = "";
     $("refresh").disabled = true;
     try {
-      data = await load(key);
-      showDash();
+      data = await load();
       render();
     } catch (err) {
-      if (/clave/i.test(err.message)) {
-        localStorage.removeItem(STORE);
-        showLogin("Clave incorrecta.");
-      } else {
-        dashError.textContent = "No se pudo actualizar. Revisa tu conexión.";
-      }
+      $("dashError").textContent = "No se pudo cargar. Revisa tu conexión e intenta de nuevo.";
+      emptyEl.hidden = false;
+      $("emptyTitle").textContent = "No se pudo cargar";
+      $("emptyHint").textContent = "Toca Actualizar.";
     } finally {
       $("refresh").disabled = false;
     }
   }
 
-  $("loginForm").addEventListener("submit", async ev => {
-    ev.preventDefault();
-    const key = keyInput.value.trim();
-    if (!key) { loginError.textContent = "Escribe la clave."; return; }
-    $("enter").disabled = true;
-    loginError.textContent = "";
-    try {
-      data = await load(key);
-      localStorage.setItem(STORE, key);
-      keyInput.value = "";
-      showDash();
-      render();
-    } catch (err) {
-      loginError.textContent = /clave/i.test(err.message) ? "Clave incorrecta." : "No se pudo conectar. Intenta de nuevo.";
-    } finally {
-      $("enter").disabled = false;
-    }
-  });
-
-  $("logout").addEventListener("click", () => {
-    localStorage.removeItem(STORE);
-    data = { households: 0, attendees: 0, rows: [] };
-    searchEl.value = "";
-    showLogin();
-  });
   $("refresh").addEventListener("click", refresh);
   $("csv").addEventListener("click", csv);
   searchEl.addEventListener("input", render);
-
-  if (localStorage.getItem(STORE)) refresh();
-  else showLogin();
+  refresh();
 })();
 </script>
 </body>
