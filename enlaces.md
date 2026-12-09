@@ -24,7 +24,7 @@ La página muestra "Una invitación para María", el regalo lleva su nombre y el
 ## Compartir la invitación
 
 ```
-https://wa.me/?text=Compartir%20Navide%C3%B1o%20%C2%B7%20La%20Biblia%20Dice%20%C2%B7%20S%C3%A1bado%2012%20de%20diciembre%2C%209%3A00%20a.%20m.%20%C2%B7%20Altos%20de%20la%20Colina%2C%20Neiva.%20Te%20esperamos%20%F0%9F%8E%84%20https%3A%2F%2Fdylanolaya.github.io%2Fnavidad-neiva%2F
+https://wa.me/?text=Compartir%20Navide%C3%B1o%20%C2%B7%20La%20Biblia%20Dice%20%C2%B7%20S%C3%A1bado%2012%20de%20diciembre%2C%207%3A00%20p.%20m.%20%C2%B7%20Altos%20de%20la%20Colina%2C%20Neiva.%20Te%20esperamos%20%F0%9F%8E%84%20https%3A%2F%2Fdylanolaya.github.io%2Fnavidad-neiva%2F
 ```
 
 ## Ubicación
@@ -36,4 +36,4 @@ https://wa.me/?text=Compartir%20Navide%C3%B1o%20%C2%B7%20La%20Biblia%20Dice%20%C
 ## Calendario
 
 - Añadir a Google Calendar:
-  https://calendar.google.com/calendar/render?action=TEMPLATE&text=Compartir%20Navide%C3%B1o%20%C2%B7%20La%20Biblia%20Dice&dates=20261212T140000Z/20261212T153000Z&details=Una%20ma%C3%B1ana%20para%20compartir%20en%20familia%20y%20celebrar%20la%20Navidad.&location=Conjunto%20Residencial%20Altos%20de%20la%20Colina%2C%20Neiva
+  https://calendar.google.com/calendar/render?action=TEMPLATE&text=Compartir%20Navide%C3%B1o%20%C2%B7%20La%20Biblia%20Dice&dates=20261213T000000Z/20261213T013000Z&details=Una%20noche%20para%20compartir%20en%20familia%20y%20celebrar%20la%20Navidad.&location=Conjunto%20Residencial%20Altos%20de%20la%20Colina%2C%20Neiva

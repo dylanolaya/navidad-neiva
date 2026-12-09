@@ -5,7 +5,7 @@
 - **Organiza:** La Biblia Dice
 - **Evento:** Compartir Navideño
 - **Fecha:** sábado 12 de diciembre de 2026
-- **Hora:** 9:00 – 10:30 a. m.
+- **Hora:** 7:00 p. m.
 - **Lugar:** Conjunto Residencial Altos de la Colina, Neiva
 - **Mapa:** https://maps.app.goo.gl/Pie4jhJ9uc52K3Z19 (2.9384872, -75.2425075)
 - **Versículo:** Salmos 133:1 · Reina-Valera 1960

@@ -3,7 +3,7 @@
 Invitación web para el **Compartir Navideño** de **La Biblia Dice** en Neiva.
 
 - **Fecha:** sábado 12 de diciembre de 2026
-- **Hora:** 9:00 – 10:30 a. m.
+- **Hora:** 7:00 p. m.
 - **Lugar:** Conjunto Residencial Altos de la Colina, Neiva
 - **WhatsApp de confirmaciones:** +57 321 961 5989
 
@@ -51,7 +51,7 @@ Seguridad: la tabla tiene RLS y no acepta lectura directa (responde 401). La pá
 ## Editar
 
 - **Textos, fecha y lugar:** en `index.html`. Busca "12 de diciembre" y "Altos de la Colina".
-- **Cuenta regresiva:** `new Date("2026-12-12T09:00:00-05:00")`.
+- **Cuenta regresiva:** `new Date("2026-12-12T19:00:00-05:00")`.
 - **WhatsApp:** busca `573219615989`.
 - **Música:** `assets/audio/jingle.mp3`, en bucle; se activa con el botón circular flotante.
 - **Vista previa:** si cambias el diseño, regenera `og-image.png` a 1200×630.
