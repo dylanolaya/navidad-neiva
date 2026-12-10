@@ -2,9 +2,8 @@
 
 ## Invitación publicada
 
-- Página: **https://n9.cl/navidad-neiva**
-- Directa (sin acortar): https://dylanolaya.github.io/navidad-neiva/
-- Vista previa de WhatsApp: usa el enlace corto o el directo (la imagen ya está configurada).
+- Página: **https://dylanolaya.github.io/navidad-neiva/**
+- Vista previa de WhatsApp: usa ese mismo enlace (la imagen ya está configurada).
 
 ## Invitación personalizada
 

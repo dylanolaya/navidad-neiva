@@ -58,7 +58,7 @@ Seguridad: la tabla tiene RLS y no acepta lectura directa (responde 401). La pá
 
 ## Publicar en GitHub Pages
 
-Ya publicado desde `main` (raíz) en **https://dylanolaya.github.io/navidad-neiva/**. Enlace corto para compartir: **https://n9.cl/navidad-neiva**.
+Ya publicado desde `main` (raíz) en **https://dylanolaya.github.io/navidad-neiva/**.
 
 1. Para actualizar: `git push` a `main`; Pages reconstruye solo (1–3 min).
 2. Si cambias el diseño, regenera `og-image.png` a 1200×630 y mantén `og:image` con la URL absoluta.
