@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-store">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Confirmaciones · Compartir Navideño</title>
@@ -73,6 +74,7 @@
   .empty b{display:block;color:var(--pine);margin-bottom:.2rem}
   .empty[hidden]{display:none}
   .error{color:var(--cranberry);font-size:.82rem;font-weight:700;margin:.75rem 0 0;min-height:1.2em}
+  .status{color:var(--muted);font-size:.72rem;font-weight:700;margin:.1rem 0 .8rem;min-height:1.1em}
   footer.note{text-align:center;color:var(--muted);font-size:.7rem;margin-top:1.2rem}
   @media (max-width:640px){
     .table-scroll{overflow:visible}
@@ -126,6 +128,7 @@
         CSV
       </button>
     </div>
+    <p class="status" id="updated" role="status">Cargando confirmaciones…</p>
 
     <div class="card table-card">
       <div class="table-scroll">
@@ -158,6 +161,7 @@
   async function load() {
     const res = await fetch(SB + "/rest/v1/rpc/list_rsvps", {
       method: "POST",
+      cache: "no-store",
       headers: { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY },
       body: "{}"
     });
@@ -254,26 +258,36 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }
 
-  async function refresh() {
+  async function refresh(silent) {
     $("dashError").textContent = "";
-    $("refresh").disabled = true;
+    if (!silent) $("refresh").disabled = true;
     try {
       data = await load();
       render();
+      $("updated").textContent = "Actualizado a las " +
+        new Date().toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" }) +
+        " · se actualiza solo";
     } catch (err) {
       $("dashError").textContent = "No se pudo cargar. Revisa tu conexión e intenta de nuevo.";
+      $("updated").textContent = "Sin conexión con la base.";
       emptyEl.hidden = false;
       $("emptyTitle").textContent = "No se pudo cargar";
       $("emptyHint").textContent = "Toca Actualizar.";
     } finally {
-      $("refresh").disabled = false;
+      if (!silent) $("refresh").disabled = false;
     }
   }
 
-  $("refresh").addEventListener("click", refresh);
+  $("refresh").addEventListener("click", () => refresh(false));
   $("csv").addEventListener("click", csv);
   searchEl.addEventListener("input", render);
-  refresh();
+  refresh(false);
+
+  // Mantiene la lista al día sin tener que tocar Actualizar.
+  setInterval(() => { if (document.visibilityState === "visible") refresh(true); }, 20000);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") refresh(true);
+  });
 })();
 </script>
 </body>

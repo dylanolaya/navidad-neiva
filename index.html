@@ -2,6 +2,7 @@
 <html lang="es" class="intro-pending">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-store">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Compartir Navideño · La Biblia Dice</title>
 <meta name="description" content="La Biblia Dice te invita al Compartir Navideño. Sábado 12 de diciembre, 7:00 p. m. · Conjunto Residencial Altos de la Colina, Neiva.">
@@ -1440,21 +1441,28 @@
 
   /* ---------- Total público ---------- */
   if (SAVE_ENABLED) {
-    fetch(SB + "/rest/v1/rpc/get_totals", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "apikey": SUPABASE_ANON_KEY,
-        "Authorization": "Bearer " + SUPABASE_ANON_KEY
-      },
-      body: "{}"
-    }).then(r => r.ok ? r.json() : null).then(d => {
-      if (d && d.attendees > 0) {
-        liveTotal.textContent = "Ya confirmaron " + d.attendees + (d.attendees === 1 ? " persona" : " personas") +
-          " en " + d.households + (d.households === 1 ? " confirmación" : " confirmaciones");
-        liveTotal.hidden = false;
-      }
-    }).catch(() => {});
+    const loadTotal = () => {
+      if (form.hidden) return; // no pisa la pantalla de éxito
+      fetch(SB + "/rest/v1/rpc/get_totals", {
+        method: "POST",
+        cache: "no-store",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_ANON_KEY,
+          "Authorization": "Bearer " + SUPABASE_ANON_KEY
+        },
+        body: "{}"
+      }).then(r => r.ok ? r.json() : null).then(d => {
+        if (d && d.attendees > 0) {
+          liveTotal.textContent = "Ya confirmaron " + d.attendees + (d.attendees === 1 ? " persona" : " personas") +
+            " en " + d.households + (d.households === 1 ? " confirmación" : " confirmaciones");
+          liveTotal.hidden = false;
+        }
+      }).catch(() => {});
+    };
+    loadTotal();
+    window.addEventListener("pageshow", loadTotal);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) loadTotal(); });
   }
 
   /* ---------- Ocultar dock sobre el formulario ---------- */
